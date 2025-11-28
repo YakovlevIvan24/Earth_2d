@@ -1,0 +1,3 @@
+filename ghost direction size_x size_y size_z
+forward_cyl2_2d_center_cyl2_2d_external.txt 1 Y0 1100 151 1
+backward_cyl2_2d_center_cyl2_2d_external.txt 0 external_to_center 205 205 1
