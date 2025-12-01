@@ -29,15 +29,18 @@ plot \
       using 1:(column(i)*scale + (N-i+1)*offset ) \
       with lines lw linewidth lc rgb '#0000CC' title 'solver_vx', \
   for [i=2:(N+1)] './specfem_project/DATA/specfem_vx.txt' \
-      using 1:(column(i)*scale1 + (N-i+1)*offset) \
+      using 1:(column(i)*scale1 + i*offset) \
       with lines lw linewidth lc rgb '#CC0000' title 'specfem_vx'
 
 set title "Vy на границе. Синий - rect, красный - specfem2d"
+
+
 # ==========================================================
 # === VY обычные ресиверы ===
 # ==========================================================
-set output 'compare_all_vy.png'
 
+
+set output 'compare_all_vy.png'
 
 plot \
   for [i=2:(N+1)] 'receivers_vy_derivative.txt' \
