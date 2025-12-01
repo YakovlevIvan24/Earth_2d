@@ -4,10 +4,8 @@ out1="receivers_vx.txt"
 out2="receivers_vy.txt"
 out3="receivers_vx_rad.txt"
 out4="receivers_vy_rad.txt"
-in1=./result/gnuplot/cyl2_2d_R_8_receivers_vx_*.txt
-in2=./result/gnuplot/cyl2_2d_R_8_receivers_vy_*.txt
-in3=./result/gnuplot/cyl2_2d_R_8_receivers_rad_vx_rad_*.txt
-in4=./result/gnuplot/cyl2_2d_R_8_receivers_rad_vy_rad_*.txt
+in1=./result/point_savers/A*.txt
+in2=./result/point_savers/B*.txt
 > "$out1"
 > "$out2"
 > "$out3"

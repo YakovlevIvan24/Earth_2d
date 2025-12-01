@@ -298,7 +298,7 @@ size_recievers = (1,N_receivers, 1)
 size_recievers_rad = (1,N_receivers_rad,1)
 
 
-
+sp1x, sp1y = 25000, 0
 
 # -------------------- Генерация конфигурационного файла --------------------
 template = ""
@@ -317,7 +317,8 @@ new_conf = template.format(
     cyl2_2d_external_size      = f"size = {x_n}, {y_n}, {z_n}",
     cyl2_2d_R_8_receivers_size = f"size = {size_recievers[0]}, {size_recievers[1]}, {size_recievers[2]}",
     save                       = f"save = {fr_save}",
-    cyl2_2d_R_8_receivers_rad_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}"
+    cyl2_2d_R_8_receivers_rad_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}",
+    coords                     = f'coords = {sp1x}, {sp1y}'
 )
 
 with open("cyl2_2d.conf", 'w') as f:
