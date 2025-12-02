@@ -128,18 +128,30 @@ y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
 z_n = 1
 
 
-N_receivers = 8
-A_thetas = np.linspace(0, 2*np.pi, N_receivers, endpoint=False)
+N_A_receivers = 8
+A_thetas = np.linspace(0, 2*np.pi, N_A_receivers, endpoint=False)
 A_receivers = R * np.column_stack((np.cos(A_thetas), np.array(np.sin(A_thetas))))
 eps = 1e2
-saver_points = []
+saver_A_points = []
+
+N_B_receivers = 9
+B_r = np.linspace(R_in, R, N_B_receivers, endpoint=False)
+B_receivers = np.column_stack((B_r * np.cos(0), B_r*np.array(np.sin(0))))
+eps_b = 1e2
+saver_B_points = []
+
 
 for y in np.linspace(0, 1, y_n):           # вдоль радиуса
     for x in np.linspace(1, 0, x_n):       # вдоль окружности
         P = kuns(x, y)
-        dist = np.linalg.norm(A_receivers - P, axis=1)
-        if any(dist < eps):
-            saver_points.append(P) 
+        dist_A = np.linalg.norm(A_receivers - P, axis=1)
+        if any(dist_A < eps):
+            saver_A_points.append(P) 
+
+        dist_B = np.linalg.norm(B_receivers - P, axis=1)
+        if any(dist_B < eps_b):
+            saver_B_points.append(P) 
+
         ksi_arr.append(P[0])
         eta_arr.append(P[1])
         dzeta_arr.append(0.0)
@@ -152,10 +164,17 @@ np.array(dzeta_arr).astype('f').tofile('grids/z_external.bin')
 
 # coords = np.column_stack((np.array(ksi_arr), np.array(eta_arr)))  # shape (x_n*y_n, 2)
 
-np.savetxt('A_receiver_coords.txt', np.array(saver_points), fmt='%.4e', delimiter=' ', header='x y', comments='')
-
+np.savetxt('A_receiver_coords.txt', np.array(saver_A_points), fmt='%.4e', delimiter=' ', header='x y', comments='')
+np.savetxt('B_receiver_coords.txt', np.array(saver_B_points), fmt='%.4e', delimiter=' ', header='x y', comments='')
 #todo - как сохраняются данные если в eps несколько точек
 #toto - в файле с координатами ресиверы против часовой, а в specfem - по часовой - N-i-1
+#todo - пока что сетки сильно разные
+# новый filler
+# скормить продиффиренцированный файл
+# привести scal-ы
+#todo на полупространствах в отражением.
+# Диффенреницирование не должно давать scale из-за dt
+# посмотреть физическую постановку в specfem
 
 
 # -------------------- Вычисление прочих параметров --------------------
@@ -258,7 +277,7 @@ np.array(closest_x_rad).astype('f').tofile(f"./grids/x_R_{str(R_recievers).repla
 np.array(closest_y_rad).astype('f').tofile(f"./grids/y_R_{str(R_recievers).replace('.', '_')}_receivers_rad.bin")
 np.array(z_res_1).astype('f').tofile(f"./grids/z_R_{str(R_recievers).replace('.', '_')}_receivers_rad.bin")
 
-size_recievers = (1,N_receivers, 1)
+size_recievers = (1,N_A_receivers, 1)
 
 # Почему x-y перепутаны? в цикле y -> по радиусу, x - по углу. 
 size_recievers_rad = (1,N_receivers_rad,1)

@@ -75,4 +75,7 @@ def plot_seismogram(rect_file, specfem_file, pic):
 
 specfem_files = 'specfem_project/DATA/specfem_vx.txt'
 
-plot_seismogram('rect_A_vx_derivative.txt', specfem_files, 'A_vx.png')
+plot_seismogram('rect_A_vx_derivative.txt', 'specfem_project/DATA/specfem_vx.txt', 'A_vx.png')
+plot_seismogram('rect_A_vy_derivative.txt', 'specfem_project/DATA/specfem_vz.txt', 'A_vy.png')
+plot_seismogram('rect_B_vx_derivative.txt', 'specfem_project/DATA/specfem_vx_rad.txt', 'B_vx.png')
+plot_seismogram('rect_B_vy_derivative.txt', 'specfem_project/DATA/specfem_vz_rad.txt', 'B_vy.png')
