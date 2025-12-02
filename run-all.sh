@@ -6,7 +6,7 @@ rm -rf result
 mkdir result
 mkdir result/vtk
 mkdir result/gnuplot
-mkdir result/rect
+mkdir result/point_savers
 direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/cyl2_2d_center_cyl2_2d_external.cfg | tee output-run.txt
 direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/cyl2_2d_center_cyl2_2d_external.cfg | tee -a output-run.txt
 

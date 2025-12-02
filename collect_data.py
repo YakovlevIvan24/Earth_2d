@@ -6,10 +6,15 @@ import os
 
 
 
-def read_and_dump(file_to_read, file_to_write, col=None):
+def read_and_dump(file_to_read, col=None):
 
     receiver = os.path.basename(file_to_read).replace('.txt', '')
     df_read = pd.read_csv(file_to_read, sep='\s+')
+
+    if receiver.startswith('A'):
+        file_to_write = f'rect_A_{col}.txt'
+    else:
+        file_to_write = f'rect_B_{col}.txt'
 
 
     if not os.path.exists(file_to_write):
@@ -25,8 +30,7 @@ def read_and_dump(file_to_read, file_to_write, col=None):
 
 
 
-
-files_to_read = list(glob.glob('result/point_savers/A*.txt'))
+files_to_read = sorted(glob.glob('result/point_savers/A*.txt') + glob.glob('result/point_savers/B*.txt'))
 print(files_to_read)
 
 files_x = ['rect_A_vx.txt', 'rect_B_vx.txt']
@@ -41,10 +45,11 @@ for file in files_y:
     if os.path.exists(file):
         os.remove(file)
 
-for file_to_read, file_to_write in zip(files_to_read, files_x):    
-    read_and_dump(file_to_read, file_to_write, 'vx')
+for file_to_read in files_to_read:    
+    read_and_dump(file_to_read, 'vx')
+    read_and_dump(file_to_read, 'vy')
 
-for file_to_read, file_to_write in zip(files_to_read, files_y):    
-    read_and_dump(file_to_read, file_to_write, 'vy')
+# for file_to_read in zip(files_to_read, files_y):    
+    # read_and_dump(file_to_read, file_to_write, 'vy')
 
 

@@ -127,69 +127,35 @@ x_n = int(2 * np.pi * R_middle / h_R) + 1  # шаг по окружности
 y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
 z_n = 1
 
-# N_recievers = 9
-# t = np.linspace(0,1,N_recievers)
-# theta = np.linspace(0, 2 * np.pi, N_recievers, endpoint=False)
-# x_res, y_res = Q3(t)
-# i = 0
+
+N_receivers = 8
+A_thetas = np.linspace(0, 2*np.pi, N_receivers, endpoint=False)
+A_receivers = R * np.column_stack((np.cos(A_thetas), np.array(np.sin(A_thetas))))
+eps = 1e2
+saver_points = []
+
 for y in np.linspace(0, 1, y_n):           # вдоль радиуса
     for x in np.linspace(1, 0, x_n):       # вдоль окружности
         P = kuns(x, y)
-        # if P[0] == x_res[i] and P[1] == y_res[i]:
-            # i +=1
+        dist = np.linalg.norm(A_receivers - P, axis=1)
+        if any(dist < eps):
+            saver_points.append(P) 
         ksi_arr.append(P[0])
         eta_arr.append(P[1])
         dzeta_arr.append(0.0)
 
-# print(f"x = {ksi_arr}")
-# print(f"y = {eta_arr}")
-# print(f"z = {dzeta_arr}")
 
 print(f"size = {x_n}, {y_n}, {z_n}")
 np.array(ksi_arr).astype('f').tofile('grids/x_external.bin')
 np.array(eta_arr).astype('f').tofile('grids/y_external.bin')
 np.array(dzeta_arr).astype('f').tofile('grids/z_external.bin')
 
-coords = np.column_stack((np.array(ksi_arr), np.array(eta_arr)))  # shape (x_n*y_n, 2)
+# coords = np.column_stack((np.array(ksi_arr), np.array(eta_arr)))  # shape (x_n*y_n, 2)
 
-# --- целевые точки (приёмники) на внешней границе ---
-N_receivers = 9
-thetas = np.linspace(0, 2*np.pi, N_receivers, endpoint=False)
-# параметры сетки
-i_y = y_n - 1  # внешний радиус
-i_x_list = []
+np.savetxt('A_receiver_coords.txt', np.array(saver_points), fmt='%.4e', delimiter=' ', header='x y', comments='')
 
-for theta in thetas:
-    # нормированный параметр вдоль окружности: t = θ / (2π)
-    t = theta / (2*np.pi)
-
-    # поскольку x идёт от 1 -> 0, переворачиваем параметр:
-    x_param = 1 - t
-
-    # индекс вдоль окружности
-    i_x = int(round(x_param * (x_n - 1)))
-    i_x_list.append(i_x)
-
-indices_xy = [f'{i_x+1}, {i_y+1}' for i_x in i_x_list]
-
-
-rect_saver_points = ', '.join(indices_xy)
-
-# --- целевые точки (приёмники) на внешней границе ---
-N_receivers = 9
-# t = np.linspace(0,1,N_recievers)
-# theta = np.linspace(0, 2 * np.pi, N_recievers, endpoint=False)
-i_x = 0              # при x = 1 → θ = 0
-i_y_list = np.linspace(0, y_n - 1, 10, dtype=int)
-indices_xy_rad = [f'{i_x+1}, {i_y+1}' for i_y in i_y_list]
-
-
-# indices_xy_rad = [f'{0}, {i_y}' for i_y in i_ylist]
-
-
-
-rect_saver_points_rad = ', '.join(indices_xy_rad)
-
+#todo - как сохраняются данные если в eps несколько точек
+#toto - в файле с координатами ресиверы против часовой, а в specfem - по часовой - N-i-1
 
 
 # -------------------- Вычисление прочих параметров --------------------
@@ -318,7 +284,7 @@ new_conf = template.format(
     cyl2_2d_R_8_receivers_size = f"size = {size_recievers[0]}, {size_recievers[1]}, {size_recievers[2]}",
     save                       = f"save = {fr_save}",
     cyl2_2d_R_8_receivers_rad_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}",
-    coords                     = f'coords = {sp1x}, {sp1y}'
+    coords                     = f'coord = {sp1x}, {sp1y}'
 )
 
 with open("cyl2_2d.conf", 'w') as f:
