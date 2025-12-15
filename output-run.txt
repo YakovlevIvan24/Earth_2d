@@ -30,7 +30,7 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00360918	0.00360918	0.00360918	0.00360918
+Write result	1	0.00379395	0.00379395	0.00379395	0.00379395
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -63,8 +63,8 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Curve2RectStrategy::Apply()	1	0.109888	0.109888	0.109888	0.109888
-Write result	1	0.0193632	0.0193632	0.0193632	0.0193632
+Curve2RectStrategy::Apply()	1	0.107794	0.107794	0.107794	0.107794
+Write result	1	0.018049	0.018049	0.018049	0.018049
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -97,7 +97,7 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	8.10623e-05	8.10623e-05	8.10623e-05	8.10623e-05
+Write result	1	8.08239e-05	8.08239e-05	8.08239e-05	8.08239e-05
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -130,8 +130,8 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	8.39233e-05	8.39233e-05	8.39233e-05	8.39233e-05
-Programm /home/user/new_rect/rect/build/rect started at 02-12-2025 11:13:49
+Write result	1	9.10759e-05	9.10759e-05	9.10759e-05	9.10759e-05
+Programm /home/user/new_rect/rect/build/rect started at 04-12-2025 06:48:08
 Build info:
 	build date: Nov 28 2025 22:18:50
 	git version: 4d208a620e576e65042314d277df438f3a5f8607
@@ -536656,8 +536656,8 @@ Step:	9999		Time: 19.99819.998
 19.998
 19.998
 19.998
-Programm /home/user/new_rect/rect/build/rect finished at 02-12-2025 11:19:02
+Programm /home/user/new_rect/rect/build/rect finished at 04-12-2025 06:52:59
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-PointSourceCorrector<Node>::start	10000	1.68214	0.000168214	3.40939e-05	0.00440001
-Solver::step	10000	303.182	0.0303182	0.024575	0.089499
-main	1	313.017	313.017	313.017	313.017
+PointSourceCorrector<Node>::start	10000	1.23906	0.000123906	3.29018e-05	0.00272012
+Solver::step	10000	281.115	0.0281115	0.0244858	0.060874
+main	1	290.424	290.424	290.424	290.424

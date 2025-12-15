@@ -41,9 +41,14 @@ for file in files:
 
 def plot_seismogram(rect_file, specfem_file, pic):
 
-
-    rect_scale = 1e-2 
-    specfem_scale = 0.8e13
+    rho = 1500
+    c = 2000
+    h = 800
+    magic = c**2 * rho * 2 * np.pi / h**2
+    print(f'magic = {magic}')
+    scale = 1e8
+    rect_scale = scale 
+    specfem_scale = scale*magic
     err_gap = 0.3
     df_rect = pd.read_csv(rect_file, sep="\s+")
     receivers = df_rect.columns[1:]
