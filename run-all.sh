@@ -1,6 +1,6 @@
 set -e
 
-python confuger-cyl2_2d.py
+python configure-cyl2_2d.py
 
 rm -rf result
 mkdir result

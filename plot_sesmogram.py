@@ -32,6 +32,21 @@ def compute_derivative(file):
     print(f"Derivatives saved to {output_file}")
 
 
+def get_unique_filename(directory, filename):
+    """Создает уникальное имя файла, добавляя (1), (2) и т.д. при необходимости"""
+    base, ext = os.path.splitext(filename)
+    counter = 1
+    new_filename = filename
+    
+    while os.path.exists(os.path.join(directory, new_filename)):
+        new_filename = f"{base} ({counter}){ext}"
+        counter += 1
+    
+    return new_filename
+
+
+
+
 files = ['rect_A_vx.txt', 'rect_A_vy.txt', 'rect_B_vx.txt', 'rect_B_vy.txt']
 
 
@@ -42,9 +57,9 @@ for file in files:
 def plot_seismogram(rect_file, specfem_file, pic):
 
     rho = 1500
-    c = 2000
-    h = 800
-    magic = c**2 * rho * 2 * np.pi / h**2
+    c = 3000
+    h = 500
+    magic = c**2 * rho / h**2
     print(f'magic = {magic}')
     scale = 1e8
     rect_scale = scale 
@@ -67,14 +82,25 @@ def plot_seismogram(rect_file, specfem_file, pic):
     for name in df_rect.columns[1:]:
         plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1, color='red') # пофиксить
         plt.plot(df_rect.iloc[:,0].to_numpy(), specfem_scale * df_specfem[name].to_numpy() + ids[name], linewidth=1, color='blue')
-        plt.plot(df_rect.iloc[:,0].to_numpy(), err[name].to_numpy() + ids[name] - err_gap, linewidth=1, color='green')
+        # plt.plot(df_rect.iloc[:,0].to_numpy(), err[name].to_numpy() + ids[name] - err_gap, linewidth=1, color='green')
     
     plt.xlabel('Time, s')
     plt.ylabel('Receiver id')
     # plt.title('')
     plt.legend(loc='upper right')
 
-    plt.savefig(pic)
+    png_dir = 'result/png/'
+    os.makedirs(png_dir, exist_ok=True)
+    
+    # Получаем уникальное имя файла
+    unique_filename = get_unique_filename(png_dir, pic)
+    full_path = os.path.join(png_dir, unique_filename)
+    
+    plt.savefig(full_path)
+    print(f"Image saved to: {full_path}")
+    
+    plt.close()  # Закрываем фигуру чтобы не накапливать в памяти
+
 
     plt.show()
 
