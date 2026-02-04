@@ -1,0 +1,133 @@
+Grid grid_from information:
+	Grid name:	cyl2_2d_center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	5625
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	0
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	cyl2_2d_external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	20405
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00124288	0.00124288	0.00124288	0.00124288
+Grid grid_from information:
+	Grid name:	cyl2_2d_external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	20405
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	cyl2_2d_center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	5625
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	0
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Curve2RectStrategy::Apply()	1	0.028198	0.028198	0.028198	0.028198
+Write result	1	0.00285411	0.00285411	0.00285411	0.00285411
+Grid grid_from information:
+	Grid name:	cyl2_2d_external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	20405
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	cyl2_2d_R_8_receivers
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	12
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	9.10759e-05	9.10759e-05	9.10759e-05	9.10759e-05
+Grid grid_from information:
+	Grid name:	cyl2_2d_external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	20405
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	cyl2_2d_R_8_receivers_rad
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	14
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.000128984	0.000128984	0.000128984	0.000128984
