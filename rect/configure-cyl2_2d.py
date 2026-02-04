@@ -1,28 +1,43 @@
 import numpy as np
-
+import json
 def color_tf(condition):
     return f"\033[3{1 + int(condition)}m{condition}\033[0m"
 
 
 
-#-------------------- Параметры --------------------
-import sys
-sys.path.append('../')
-from params import *
-
-
 # -------------------- Параметры базового расчета --------------------
-c1_base = 3000
-dt_base = 1e-2
-steps_base = 3000
+with open('../params.json', 'r', encoding='utf-8') as f:
+    params = json.load(f)
+
+R = params['R']
+R_in = params['R_in']
+h_R = params['h_R']
+x0 = params['x0']
+y0 = params['y0']
+R_recievers = params['R_receivers']
+gauss_w = params['gauss_w']
+
+c1_base = params['c_p']
+dt_base = params['t']
+steps_base = params['n_steps']
 fr_save_base = 100
-h_R_base = 0.1 * 1e3
+T = params['T']
 
-CFL_base = c1_base * dt_base / h_R_base
-T_base = dt_base * steps_base
-dt_save_base = dt_base * fr_save_base
+CFL = params['cfl']
+c1 = c1_base
 
-print(f'cfl = {CFL_base}')
+dt = dt_base
+steps = params['n_steps']
+fr_save = 100
+compression = 1
+
+print(f"Шаг и количество шагов для расчета с CFL = {CFL} и временем расчета T = {T}")
+print(f"dt = {dt}")
+print(f"steps = {steps}")
+print(f"save = {fr_save}")
+
+
+print(f'cfl = {CFL}')
 
 
 
@@ -181,21 +196,6 @@ np.savetxt('B_receiver_coords.txt', np.array(saver_B_points), fmt='%.4e', delimi
 # сдвиг dt, dt/2
 
 # -------------------- Вычисление прочих параметров --------------------
-CFL = CFL_base
-c1 = c1_base
-
-dt = CFL * h_R / c1
-steps = 3000
-# steps = int(T_base / dt)
-fr_save = int(dt_save_base / dt)
-compression = 1e10
-
-print(f"Шаг и количество шагов для расчета с CFL = {CFL} и временем расчета T = {T_base}")
-print(f"dt = {dt}")
-print(f"steps = {steps}")
-print()
-print(f"Частота сохранения, чтобы сохранять каждые {dt_save_base} секунд")
-print(f"save = {fr_save}")
 
 
 

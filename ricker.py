@@ -1,19 +1,20 @@
 import numpy as np
+import json
 
-# параметры импульса
-f0 = 0.96          # несущая частота, Гц
-delay = 2        # задержка, с
-N = 10000
-dt = 0.002         # шаг по времени, с (1 мс)
-t_max = N*dt        # общая длительность сигнала, с
-delay += dt/2
-# временной вектор - используем linspace для точности без ошибок округления!
-t = np.linspace(0, t_max, N+1)
+def create_ricker():
+    with open('params.json', 'r') as f:
+        params = json.load(f)
 
-# импульс Рикера
-ricker = (1 - 2*(np.pi*f0*(t - delay))**2) * np.exp(-(np.pi*f0*(t - delay))**2)
 
-# сохраняем без заголовка, формат: t value
-np.savetxt("ricker.txt", np.column_stack((t, ricker)), fmt="%.6f")
+    N = params['n_steps']
+    dt = params['t']
+    t_max = params['T']
+    f0 = params['f0']
+    delay = params['delay']
 
-print("Файл ricker.txt создан в формате: t value")
+    t = np.linspace(0, t_max, N+1)
+
+    ricker = (1 - 2*(np.pi*f0*(t - delay))**2) * np.exp(-(np.pi*f0*(t - delay))**2)
+    np.savetxt("ricker.txt", np.column_stack((t, ricker)), fmt="%.6f")
+
+    print("Файл ricker.txt создан в формате: t value")

@@ -30,7 +30,7 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00124288	0.00124288	0.00124288	0.00124288
+Write result	1	0.00151491	0.00151491	0.00151491	0.00151491
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -63,8 +63,8 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Curve2RectStrategy::Apply()	1	0.028198	0.028198	0.028198	0.028198
-Write result	1	0.00285411	0.00285411	0.00285411	0.00285411
+Curve2RectStrategy::Apply()	1	0.0247588	0.0247588	0.0247588	0.0247588
+Write result	1	0.00377011	0.00377011	0.00377011	0.00377011
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -97,7 +97,7 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	9.10759e-05	9.10759e-05	9.10759e-05	9.10759e-05
+Write result	1	7.41482e-05	7.41482e-05	7.41482e-05	7.41482e-05
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
@@ -130,4 +130,4 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000128984	0.000128984	0.000128984	0.000128984
+Write result	1	8.29697e-05	8.29697e-05	8.29697e-05	8.29697e-05

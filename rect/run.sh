@@ -28,3 +28,5 @@ interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cf
 python post-interpolation.py
 
 { time ~/new_rect/rect/build/rect ./cyl2_2d.conf; } 2> ../data/$h/rect_time.txt
+
+bash plot.sh $h

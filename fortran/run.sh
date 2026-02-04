@@ -1,1 +1,0 @@
-./a.out INDATA_EXPLO

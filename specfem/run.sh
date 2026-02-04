@@ -9,7 +9,7 @@ set -e
 h=$1
 
 
-SPECFEM_DIR=~/new_rect/earth/semispace_to_circle/specfem
+SPECFEM_DIR=~/new_rect/earth/earth_2d_ring/specfem
 
 cd $SPECFEM_DIR
 
