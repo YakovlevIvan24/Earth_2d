@@ -99,7 +99,7 @@ def plot_seismogram(h,recevier_set, v_component):
     
     for i, name in enumerate(receivers):
         plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1, color='red')
-        plt.plot(df_rect.iloc[:,0].to_numpy(), specfem_scale * df_specfem[name].to_numpy() + ids[name], linewidth=1, color='blue')
+        plt.plot(df_specfem.iloc[:,0].to_numpy(), specfem_scale * df_specfem[name].to_numpy() + ids[name], linewidth=1, color='blue')
         
     plt.title(recevier_set + '_' + v_component + f', h = {h}')
     

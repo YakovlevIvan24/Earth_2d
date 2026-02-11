@@ -102,7 +102,7 @@ cd ./DATA
 python3 combine_specfem_data.py
 mv specfem* ../../data/$h/specfem
 cd ../
-
+mv MESH/circle_on_rect.msh ../data/$h/specfem/circle_on_rect.msh
 if [[ $? -ne 0 ]]; then exit 1; fi
 
 echo

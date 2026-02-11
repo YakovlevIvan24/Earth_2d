@@ -18,8 +18,8 @@ R_recievers = params['R_receivers']
 gauss_w = params['gauss_w']
 
 c1_base = params['c_p']
-dt_base = params['t']
-steps_base = params['n_steps']
+dt_base = params['t_rect']
+steps_base = params['n_steps_rect']
 fr_save_base = 100
 T = params['T']
 
@@ -27,7 +27,7 @@ CFL = params['cfl']
 c1 = c1_base
 
 dt = dt_base
-steps = params['n_steps']
+steps = params['n_steps_rect']
 fr_save = 100
 compression = 1
 
@@ -140,8 +140,9 @@ ksi_arr = []
 eta_arr = []
 dzeta_arr = []
 
+# todo: Спросить у Никиты почему так
 R_middle = (R + R_in) / 2
-x_n = int(2 * np.pi * R_middle / h_R) + 1  # шаг по окружности
+x_n = 4*size_x + 1  # шаг по окружности
 y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
 z_n = 1
 

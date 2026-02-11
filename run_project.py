@@ -2,6 +2,7 @@ import subprocess
 import os
 import shutil
 import glob
+import math
 from plot_utils import *
 import matplotlib.pyplot as plt
 from specfem.create_mesh import create_circular_quad_mesh_simple
@@ -9,17 +10,24 @@ import json
 from ricker import create_ricker
 
 def create_specfem(h):
-    create_circular_quad_mesh_simple(h)
+    
+    n_gll_x = 5
+    # dt <= cfl / c_p  * h_eff
+    # h_eff = h / (n_gll_x - 1)**2
+    
+    # h_specfem = h * (n_gll_x - 1)**1
+    h_specfem = h
+    create_circular_quad_mesh_simple(h_specfem)
 
     with open("params.json", "r", encoding='utf-8') as f:
         params = json.load(f)
 
     with open("specfem/DATA/Par_file_template", "r") as pf:
         template = pf.read()
-
+    n_steps = str(params["n_steps_specfem"])
     par_file = template.format(
-       n_steps = str(params["n_steps"]),
-       t       = str(params["t"])
+       n_steps = n_steps,
+       t       = str(params["t_specfem"])
     )
     with open("specfem/DATA/Par_file", "w") as f:
         f.write(par_file)
@@ -206,19 +214,28 @@ def set_params(h):
         params = json.load(f)
 
 
+    import math
     cfl = params['cfl']
     c = params['c_p']
     T = params["T"]
     params
-    t = round(cfl / c * h, 3)
-    n_steps = int(T / t)
+    n_gll_x = 5
+    t_specfem = round(cfl / c * h / (n_gll_x - 1)**2, 7)
+    n_steps_specfem = int(T / t_specfem)
+
+    t_rect = round(cfl / c * h, 7)
+    n_steps_rect = int(T / t_rect)
     
-    params['t'] = t
-    params['n_steps'] = n_steps
+    params['t_rect'] = t_rect
+    params['n_steps_rect'] = n_steps_rect
+
+    params['t_specfem'] = t_specfem
+    params['n_steps_specfem'] = n_steps_specfem
 
     with open('params.json', 'w') as f:
         json.dump(params, f, indent=4)
 
+    shutil.copy('params.json', f'data/{h}')
     
 
 
@@ -227,7 +244,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [300]
+    h_arr = [100,200,300,350,400]
 
     for h in h_arr:
         
@@ -235,19 +252,19 @@ def run_project():
         # if os.path.exists(folder):
         #     shutil.rmtree(folder)
         # os.mkdir(f'data/{h}')
-        set_params(h)
-        create_ricker()
+        # set_params(h)
+        # create_ricker()
 
         # create_rect(h)
         # run_rect(h)
 
-        create_specfem(h)
-        run_specfem(h)
-        
+        # create_specfem(h)
+        # run_specfem(h)
+        pass
         # plot_data(h)
         
-    # plot_err(h_arr,'A','vx', 'fortran/Ux_file_an')
-    # plot_time(h_arr)
+    plot_err(h_arr,'A','vx', 'fortran/Ux_file_an')
+    plot_time(h_arr)
 
 
 run_project()

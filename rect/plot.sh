@@ -12,7 +12,8 @@ in4="../data/$h/rect/gnuplot/B_vy*.txt"
 > "$out2"
 > "$out3"
 > "$out4"
-dt=0.002
+dt=$(jq '.t_rect' ../params.json)
+echo $dt
 for f in $in1; do
     # извлечь время из имени (последние 6 цифр)
     t=$(basename "$f" .txt | grep -oE '[0-9]{6}')

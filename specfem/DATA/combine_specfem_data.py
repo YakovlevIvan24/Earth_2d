@@ -61,8 +61,6 @@ def combine_receivers(pattern, output_name, time_shift=0.0):
     df.to_csv(output_name, sep=' ', index=False, float_format='%.6e')
     print(f"  Saved {len(df)} timesteps with {len(columns)-1} receivers")
 
-# Change to DATA directory
-os.chdir('/home/user/new_rect/earth/semispace_to_circle/specfem/DATA')
 
 # Calculate time shift
 first_semd = '../OUTPUT_FILES/AA.S0001.BXX.semd'

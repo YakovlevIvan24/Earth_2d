@@ -160,7 +160,7 @@ NTSTEP_BETWEEN_OUTPUT_SEISMOS   = 100000
 
 # set to n to reduce the sampling rate of output seismograms by a factor of n
 # defaults to 1, which means no down-sampling
-NTSTEP_BETWEEN_OUTPUT_SAMPLE    = 1
+NTSTEP_BETWEEN_OUTPUT_SAMPLE    = 1 # ВАЖНО ЧТОБЫ SNTEP БЫЛ КРАТЕН ЭТОМУ ПАРАМЕТРУ ИНАЧЕ SPECFEM МОДИФИЦИРУЕТ NSTEP
 
 # so far, this option can only be used if all the receivers are in acoustic elements
 USE_TRICK_FOR_BETTER_PRESSURE   = .false.
