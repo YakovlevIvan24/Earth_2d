@@ -247,9 +247,9 @@ z_res = np.full_like(closest_x, 0)
 # y_res = R_recievers * np.sin(theta)
 # z_res = [0] * N_recievers
 
-np.array(closest_x).astype('f').tofile(f"./grids/x_R_{str(R_recievers).replace('.', '_')}_receivers.bin")
-np.array(closest_y).astype('f').tofile(f"./grids/y_R_{str(R_recievers).replace('.', '_')}_receivers.bin")
-np.array(z_res).astype('f').tofile(f"./grids/z_R_{str(R_recievers).replace('.', '_')}_receivers.bin")
+np.array(closest_x).astype('f').tofile(f"./grids/x_receivers_B.bin")
+np.array(closest_y).astype('f').tofile(f"./grids/y_receivers_B.bin")
+np.array(z_res).astype('f').tofile(f"./grids/z_receivers_B.bin")
 
 
 N_receivers_rad = 10
@@ -277,9 +277,9 @@ with open('receivers_coords.txt', 'w') as f:
 
 z_res_1 = np.full_like(closest_x_rad, 0)
 
-np.array(closest_x_rad).astype('f').tofile(f"./grids/x_R_{str(R_recievers).replace('.', '_')}_receivers_rad.bin")
-np.array(closest_y_rad).astype('f').tofile(f"./grids/y_R_{str(R_recievers).replace('.', '_')}_receivers_rad.bin")
-np.array(z_res_1).astype('f').tofile(f"./grids/z_R_{str(R_recievers).replace('.', '_')}_receivers_rad.bin")
+np.array(closest_x_rad).astype('f').tofile(f"./grids/x_receivers_A.bin")
+np.array(closest_y_rad).astype('f').tofile(f"./grids/y_receivers_A.bin")
+np.array(z_res_1).astype('f').tofile(f"./grids/z_receivers_A.bin")
 
 size_recievers = (1,N_A_receivers, 1)
 
@@ -291,26 +291,26 @@ sp1x, sp1y = 25000, 0
 
 # -------------------- Генерация конфигурационного файла --------------------
 template = ""
-with open("cyl2_2d-template.conf") as f:
+with open("earth_template.conf") as f:
     template = f.read()
 
 new_conf = template.format(
     dt                         = f"dt = {dt}",
     steps                      = f"steps = {steps}",
-    cyl2_2d_center_size        = f"size = {size_x}, {size_y}",
-    cyl2_2d_center_origin      = f"origin = {origin_x}, {origin_y}",
-    cyl2_2d_center_spacing     = f"{h_R}",
-    cyl2_2d_center_compression = f"compression = {compression}",
-    cyl2_2d_center_gauss_w     = f"gauss_w = {gauss_w}",
-    cyl2_2d_center_index       = f"index = {int((size_x - 1) / 2)}, {int((size_y - 1) / 2)}, 0",
-    cyl2_2d_external_size      = f"size = {x_n}, {y_n}, {z_n}",
-    cyl2_2d_R_8_receivers_size = f"size = {size_recievers[0]}, {size_recievers[1]}, {size_recievers[2]}",
+    center_size        = f"size = {size_x}, {size_y}",
+    center_origin      = f"origin = {origin_x}, {origin_y}",
+    center_spacing     = f"{h_R}",
+    center_compression = f"compression = {compression}",
+    center_gauss_w     = f"gauss_w = {gauss_w}",
+    center_index       = f"index = {int((size_x - 1) / 2)}, {int((size_y - 1) / 2)}, 0",
+    external_size      = f"size = {x_n}, {y_n}, {z_n}",
+    receivers_B_size= f"size = {size_recievers[0]}, {size_recievers[1]}, {size_recievers[2]}",
     save                       = f"save = {fr_save}",
-    cyl2_2d_R_8_receivers_rad_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}",
+    receivers_A_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}",
     coords                     = f'coord = {sp1x}, {sp1y}'
 )
 
-with open("cyl2_2d.conf", 'w') as f:
+with open("earth.conf", 'w') as f:
     f.write(new_conf)
 
 
@@ -318,8 +318,8 @@ with open("cyl2_2d.conf", 'w') as f:
 # -------------------- Для постинтерполяции --------------------
 filename_input_post_interpolation = "input-post_interpolation.txt"
 file_input_post_interpolation  = "filename ghost direction size_x size_y size_z\n"  # генерация входного файла для постынтерполяции
-file_input_post_interpolation += f"forward_cyl2_2d_center_cyl2_2d_external.txt 1 Y0 {x_n} {y_n} {z_n}\n"
-file_input_post_interpolation += f"backward_cyl2_2d_center_cyl2_2d_external.txt 0 external_to_center {size_x} {size_y} 1\n"
+file_input_post_interpolation += f"forward_center_external.txt 1 Y0 {x_n} {y_n} {z_n}\n"
+file_input_post_interpolation += f"backward_center_external.txt 0 external_to_center {size_x} {size_y} 1\n"
 
 with open(filename_input_post_interpolation, "w") as f:
     f.write(file_input_post_interpolation)

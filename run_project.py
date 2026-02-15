@@ -93,13 +93,13 @@ def plot_data(h):
     specfem_B_receivers_vz = glob.glob(base_dir + 'specfem/specfem_B_vz.txt')
 
     # Process specfem files - columns are already properly named by plot.sh
-    # for file in specfem_A_receivers_vx + specfem_A_receivers_vz:
-    #     proccess_specfem(file, None)
+    for file in specfem_A_receivers_vx + specfem_A_receivers_vz:
+        proccess_specfem(file, None)
 
     # for file in specfem_B_receivers_vx + specfem_B_receivers_vz:
     #     proccess_specfem(file, None)
 
-    # plot_seismogram(h,'A', 'vx')
+    plot_seismogram(h,'A', 'vx')
     # plot_seismogram(h,'A', 'vy')
 
 
@@ -305,7 +305,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [600]
+    h_arr = [200]
 
     for h in h_arr:
         
@@ -313,21 +313,21 @@ def run_project():
         # if os.path.exists(folder):
         #     shutil.rmtree(folder)
         # os.mkdir(f'data/{h}')
-        # set_params(h)
-        # create_ricker()
+        set_params(h)
+        create_ricker()
 
-        # create_rect(h)
-        # run_rect(h)
+        create_rect(h)
+        run_rect(h)
         
-        # create_specfem(h)
-        # run_specfem(h)
+        create_specfem(h)
+        run_specfem(h)
 
-        # plot_data(h)
+        plot_data(h)
         pass
 
-    h_arr_rect = [10,25,50,100,200,300,350,400]
-    h_arr_specfem = [200,300,350,400,500,600,1000,2000]
-    plot_err(h_arr_rect, h_arr_specfem,'A','vx')
+    # h_arr_rect = [10,25,50,100,200,300,350,400]
+    # h_arr_specfem = [200,300,350,400,500,600,1000,2000]
+    # plot_err(h_arr_rect, h_arr_specfem,'A','vx')
     # plot_time(h_arr)
 
 

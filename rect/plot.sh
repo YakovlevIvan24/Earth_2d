@@ -9,9 +9,9 @@ in1="../data/$h/rect/gnuplot/A_vx*.txt"
 # in3="../data/$h/rect/gnuplot/B_vx*.txt"
 # in4="../data/$h/rect/gnuplot/B_vy*.txt"
 > "$out1"
-> "$out2"
-> "$out3"
-> "$out4"
+# > "$out2"
+# > "$out3"
+# > "$out4"
 dt=$(jq '.t_rect' ../params.json)
 echo $dt
 for f in $in1; do

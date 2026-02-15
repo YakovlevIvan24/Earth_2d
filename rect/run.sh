@@ -6,7 +6,7 @@ RECT_DIR=~/new_rect/earth/earth_2d_ring/rect
 
 cd $RECT_DIR
 
-python configure-cyl2_2d.py
+python create_conf.py
 
 
 pwd
@@ -18,15 +18,15 @@ mkdir ../data/$h/rect/point_savers
 rm -f ../data/$h/rect_time.txt
 touch ../data/$h/rect_time.txt
 
-direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/cyl2_2d_center_cyl2_2d_external.cfg | tee output-run.txt
-direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/cyl2_2d_center_cyl2_2d_external.cfg | tee -a output-run.txt
+direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_center_to_external.cfg | tee output-run.txt
+direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/center_external.cfg | tee -a output-run.txt
 
-interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_cyl2_2d_external_to_cyl2_2d_R_8_receivers.cfg | tee -a output-run.txt
+interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_external_to_receivers_B.cfg | tee -a output-run.txt
 
-interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_cyl2_2d_external_to_cyl2_2d_R_8_receivers_radial.cfg | tee -a output-run.txt
+interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_external_to_receivers_A.cfg | tee -a output-run.txt
 
 python post-interpolation.py
 
-{ time ~/new_rect/rect/build/rect ./cyl2_2d.conf; } 2> ../data/$h/rect_time.txt
+{ time ~/new_rect/rect/build/rect ./earth.conf; } 2> ../data/$h/rect_time.txt
 
 bash plot.sh $h
