@@ -2,7 +2,7 @@ Grid grid_from information:
 	Grid name:	cyl2_2d_center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	4036081
+	Num nodes:	43681
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -13,7 +13,7 @@ Grid grid_to information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	12077625
+	Num nodes:	127875
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -30,12 +30,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.0337861	0.0337861	0.0337861	0.0337861
+Write result	1	0.00270295	0.00270295	0.00270295	0.00270295
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	12077625
+	Num nodes:	127875
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -46,7 +46,7 @@ Grid grid_to information:
 	Grid name:	cyl2_2d_center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	4036081
+	Num nodes:	43681
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -63,13 +63,13 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Curve2RectStrategy::Apply()	1	9.09104	9.09104	9.09104	9.09104
-Write result	1	1.41654	1.41654	1.41654	1.41654
+Curve2RectStrategy::Apply()	1	0.162862	0.162862	0.162862	0.162862
+Write result	1	0.031189	0.031189	0.031189	0.031189
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	12077625
+	Num nodes:	127875
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -97,12 +97,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	8.89301e-05	8.89301e-05	8.89301e-05	8.89301e-05
+Write result	1	6.69956e-05	6.69956e-05	6.69956e-05	6.69956e-05
 Grid grid_from information:
 	Grid name:	cyl2_2d_external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	12077625
+	Num nodes:	127875
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -130,4 +130,4 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	9.70364e-05	9.70364e-05	9.70364e-05	9.70364e-05
+Write result	1	8.51154e-05	8.51154e-05	8.51154e-05	8.51154e-05

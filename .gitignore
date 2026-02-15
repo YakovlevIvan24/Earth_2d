@@ -1,4 +1,5 @@
 png
 specfem/OUTPUT_FILES
 data
-
+rect/interpolation
+rect/grids

@@ -93,13 +93,13 @@ def plot_data(h):
     specfem_B_receivers_vz = glob.glob(base_dir + 'specfem/specfem_B_vz.txt')
 
     # Process specfem files - columns are already properly named by plot.sh
-    for file in specfem_A_receivers_vx + specfem_A_receivers_vz:
-        proccess_specfem(file, None)
+    # for file in specfem_A_receivers_vx + specfem_A_receivers_vz:
+    #     proccess_specfem(file, None)
 
     # for file in specfem_B_receivers_vx + specfem_B_receivers_vz:
     #     proccess_specfem(file, None)
 
-    plot_seismogram(h,'A', 'vx')
+    # plot_seismogram(h,'A', 'vx')
     # plot_seismogram(h,'A', 'vy')
 
 
@@ -177,9 +177,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
     h_values_plot_rect = []
     h_values_plot_specfem = []
     magic_specfem = 41064586571.27474
-    scale = 1e3
 
-    specfem_scale = scale * magic_specfem
+    specfem_scale = magic_specfem
     for h in h_arr_rect:
 
         base_dir = f'data/{h}/'
@@ -201,7 +200,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
         # df_rect = df_rect[(df_rect['#T'] > q1) & (df_rect['#T'] < q2)]
 
         df_ref_to_rect = interpolate(df_rect['#T'], df_ref)
-        rect_err = rect_dt*(df_rect['A5']*scale - df_ref_to_rect['A5']*specfem_scale).abs().sum()
+        rect_err = np.linalg.norm(rect_dt * (df_rect['A5'].values - df_ref_to_rect['A5'].values))
+        # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
 
 
         rect_errors.append(rect_err)
@@ -224,7 +224,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
         df_ref_to_specfem = interpolate(df_specfem['#T'], df_ref)
-        specfem_err = specfem_dt * (df_specfem['A5']*specfem_scale - df_ref_to_specfem['A5']*specfem_scale).abs().sum()
+        specfem_err = np.linalg.norm(specfem_dt * (df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
+        # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
 
         specfem_errors.append(specfem_err)
         h_values_plot_specfem.append(h)
@@ -245,7 +246,7 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
     plt.plot(df_err_specfem['h_specfem'].values, df_err_specfem['specfem_err'].values,'r', label='specfem')
     plt.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
     plt.xlabel('h, m')
-    plt.ylabel('L1 norm')
+    plt.ylabel('L2 norm')
     # plt.xscale('log')
     # plt.yscale('log')
     plt.title(f'Зависимость ошибки от шага сетки \n {receiver_set}_{v_component}')
@@ -304,7 +305,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [50,100]
+    h_arr = [600]
 
     for h in h_arr:
         
@@ -324,8 +325,8 @@ def run_project():
         # plot_data(h)
         pass
 
-    h_arr_rect = [50,100,200,300,350,400]
-    h_arr_specfem = [200,300,350,400,500,600]
+    h_arr_rect = [10,25,50,100,200,300,350,400]
+    h_arr_specfem = [200,300,350,400,500,600,1000,2000]
     plot_err(h_arr_rect, h_arr_specfem,'A','vx')
     # plot_time(h_arr)
 
