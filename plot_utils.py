@@ -212,6 +212,19 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     specfem_scale = magic_specfem
     for h in h_arr_rect:
 
+        rho = 1500
+        c = 3000
+        
+        magic_specfem = 41064586571.27474
+        magic_fortran = c**2 * rho / h**2 * np.pi
+
+        scale = 1e3
+
+        rect_scale = scale*magic_fortran
+        specfem_scale = scale * magic_specfem
+        fortran_scale = scale
+
+
         base_dir = f'data/{h}/'
         with open(base_dir + 'params.json') as f:
             params = json.load(f)
@@ -223,8 +236,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
 
         
 
-        df_ref = df_fortran
-        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A1']]        
+        df_ref = df_fortran * fortran_scale
+        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A1']] * rect_scale  
 
         # q1 = df_rect['#T'].quantile(0.25)
         # q2 = df_rect['#T'].quantile(0.75)
@@ -239,6 +252,21 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
         h_values_plot_rect.append(h)
 
     for h in h_arr_specfem:
+
+
+        rho = 1500
+        c = 3000
+        
+        magic_specfem = 41064586571.27474
+        magic_fortran = c**2 * rho / h**2 * np.pi
+
+        scale = 1e3
+
+        rect_scale = scale*magic_fortran
+        specfem_scale = scale * magic_specfem
+        fortran_scale = scale
+
+
         base_dir = f'data/{h}/'
         with open(base_dir + 'params.json') as f:
             params = json.load(f)
@@ -246,8 +274,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
         specfem_dt = params['t_specfem']
         specfem_file = base_dir + f'specfem/specfem_{receiver_set}1_{v_component}.txt'
 
-        df_ref = df_fortran
-        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A1']]
+        df_ref = df_fortran * fortran_scale
+        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A1']] * specfem_scale
 
         # q1 = df_specfem['#T'].quantile(0.25)
         # q2 = df_specfem['#T'].quantile(0.75)
