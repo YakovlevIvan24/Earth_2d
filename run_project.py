@@ -17,8 +17,8 @@ def create_specfem(h):
     
     # h_specfem = h * (n_gll_x - 1)**1
     h_specfem = h
-    create_circular_quad_mesh_simple(h_specfem)
-
+    L = 40000
+    n_elements = int(L/4/h)
     with open("params.json", "r", encoding='utf-8') as f:
         params = json.load(f)
 
@@ -27,10 +27,20 @@ def create_specfem(h):
     n_steps = str(params["n_steps_specfem"])
     par_file = template.format(
        n_steps = n_steps,
-       t       = str(params["t_specfem"])
+       t       = str(params["t_specfem"]),
+       n_elements                         = f"{n_elements}",
     )
     with open("specfem/DATA/Par_file", "w") as f:
         f.write(par_file)
+
+
+    with open("specfem/DATA/interfaces_template.dat") as f:
+        template = f.read()
+    new_conf = template.format(
+        n_elements                         = f"{n_elements}",
+    )
+    with open("specfem/DATA/interfaces.dat", 'w') as f:
+        f.write(new_conf)
 
 
 def create_rect(h):
@@ -43,6 +53,37 @@ def create_rect(h):
 
     with open("params.json", 'w') as f:
         json.dump(params,f,indent=4)
+
+
+    top = 20000
+    origin = -20000 
+    L = top - origin
+    n = int(L / h + 1)
+
+    source_x_pos = 0
+    source_z_pos = 15000
+       
+    source_x = (source_x_pos - origin) // h
+    source_y = (source_z_pos - origin) // h
+
+    template = ""
+    with open("rect/earth_template.conf") as f:
+        template = f.read()
+
+    new_conf = template.format(
+        dt                        = params['t_rect'],
+        rect_steps                = params['n_steps_rect'],
+        h                         = f"{h}",
+        n                         = f"{n}",
+        source_x                  = f"{source_x}",
+        source_y                  = f"{source_y}"
+        
+    )
+    print(f'rect number of points = {n}')
+    print(f's_x = {source_x}')
+    print(f's_y = {source_y}')
+    with open("rect/earth.conf", 'w') as f:
+        f.write(new_conf)
 
 
 
@@ -112,29 +153,29 @@ def set_params(h):
 
 
 
-
+# 300,350,600
 def run_project():
 
-    h_arr = [200]
+    h_arr = [150]
 
     for h in h_arr:
         
         set_params(h)
         create_ricker()
 
-        create_rect(h)
-        run_rect(h)
+        # create_rect(h)
+        # run_rect(h)
         
-        create_specfem(h)
-        run_specfem(h)
+        # create_specfem(h)
+        # run_specfem(h)
 
-        plot_data(h)
+        # plot_data(h)
         pass
 
-    # h_arr_rect = [10,25,50,100,200,300,350,400]
-    # h_arr_specfem = [200,300,350,400,500,600,1000,2000]
-    # plot_err(h_arr_rect, h_arr_specfem,'A','vx')
-    # plot_time(h_arr)
+    h_arr_rect = [10,25,50,100,200,400]
+    h_arr_specfem = [150,200,300,350,400,500,600]
+    plot_err(h_arr_rect, h_arr_specfem,'A','vx', 'fortran/Ux_file_an')
+    plot_time(h_arr_rect, h_arr_specfem)
 
 
 run_project()

@@ -45,7 +45,7 @@ cd ../
 cd ./MESH
 rm ./LibGmsh2Specfem_convert_Gmsh_to_Specfem2D_official.py
 ln -s ~/specfem2d/utils/Gmsh/LibGmsh2Specfem_convert_Gmsh_to_Specfem2D_official.py
-python3 ./LibGmsh2Specfem_convert_Gmsh_to_Specfem2D_official.py circle_on_rect.msh -t F
+# python3 ./LibGmsh2Specfem_convert_Gmsh_to_Specfem2D_official.py circle_on_rect.msh -t F
 cd ../
 # stores setup
 cp DATA/Par_file OUTPUT_FILES/
@@ -99,10 +99,10 @@ cp DATA/*SOURCE* DATA/*STATIONS* OUTPUT_FILES
 
 echo Обработка данных
 cd ./DATA
-python3 combine_specfem_data.py
+bash plot.sh
 mv specfem* ../../data/$h/specfem
 cd ../
-mv MESH/circle_on_rect.msh ../data/$h/specfem/circle_on_rect.msh
+
 if [[ $? -ne 0 ]]; then exit 1; fi
 
 echo

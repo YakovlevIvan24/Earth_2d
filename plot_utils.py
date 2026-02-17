@@ -10,51 +10,44 @@ import re
 import json
 
 def proccess_specfem(file:str, columns_names:Optional[List]):
+    
+    data = pd.read_csv(file, sep='\s+',header=None)
+    if columns_names:
+        data.columns = columns_names
+    value = file[-6:-4] # todo Переписать
 
-    data = pd.read_csv(file, sep='\s+')
-    
-    
-    if 'vx' in file:
-        value = 'vx'
-    elif 'vz' in file:
+    if value == 'vz':
         value = 'vy'
-    else:
-        value = file[-6:-4]
-        if value == 'vz':
-            value = 'vy'
-    
-    
-    first_receiver_col = data.columns[1]  # Skip #T column
-    receiver_set = first_receiver_col[0]  # First letter: A or B
-    
+
     dir_name = str(pathlib.Path(file).parent)
-    output_filename = f'specfem_{receiver_set}_{value}.txt'
-    output_path = os.path.join(dir_name, output_filename)
-    
-    # Save with same column structure
-    data.to_csv(output_path, sep=' ', index=False, float_format='%.6e')
-    
-    print(f"Processed: {file} -> {output_filename}")
+
+    for column in data.columns[1:]:
+        df = data[['#T', column]]
+        file_to_write = dir_name + '/specfem' + '_' + column + '_' + value + '.txt'
+        df.to_csv(file_to_write, sep=' ', index=False, float_format="%.6e")
+
 
 
 
 def proccess_rect(file_to_read, col=None):
-
     receiver = os.path.basename(file_to_read).replace('.txt', '')
-    df_read = pd.read_csv(file_to_read, sep='\s+', header=None)
-    columns_len = df_read.shape[1]
-    columns_names = ['#T']
-    dir = pathlib.Path(file_to_read).parent
+    df_read = pd.read_csv(file_to_read, sep='\s+')
+    dir = pathlib.Path(file_to_read).parent.parent
     if receiver.startswith('A'):
         file_to_write = str(dir) + f'/rect_A_{col}.txt'
-        columns_names += [f'A{i}' for i in reversed(range(1,columns_len))]
     else:
         file_to_write = str(dir) + f'/rect_B_{col}.txt'
-        columns_names += [f'B{i}' for i in reversed(range(1,columns_len))]
 
-    df_read.columns = columns_names
 
-    df_read.to_csv(file_to_write, sep=' ', index=False, float_format="%.6e")
+    if not os.path.exists(file_to_write):
+        df_write = pd.DataFrame()
+        df_write['#T'] = df_read['#T']
+        
+    else:
+        df_write = pd.read_csv(file_to_write, sep='\s+')
+
+    df_write[receiver] = df_read[col]
+    df_write.to_csv(file_to_write, sep=' ', index=False, float_format="%.6e")
     # print(df_read)
 
 
@@ -71,23 +64,36 @@ def get_unique_filename(directory, filename):
     return new_filename
 
 
-def plot_seismogram(h,recevier_set, v_component):
+def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
 
     rect_file = f'data/{h}/rect/rect_{recevier_set}_{v_component}.txt'
-    specfem_file = f'data/{h}/specfem/specfem_{recevier_set}_{v_component}.txt'
+    specfem_file = f'data/{h}/specfem/specfem_{recevier_set}1_{v_component}.txt'
     
     rho = 1500
     c = 3000
-    magic = c**2 * rho / h**2 * np.pi / 41064586571.27474
-    print(f'magic = {magic}')
-    scale = 10e13 
-    rect_scale = scale * magic
-    specfem_scale = scale 
+    
+    magic_specfem = 41064586571.27474
+    magic_fortran = c**2 * rho / h**2 * np.pi
+
+    scale = 1e3
+
+    rect_scale = scale*magic_fortran
+    specfem_scale = scale * magic_specfem
+    fortran_scale = scale
+    err_gap = 0.1
+
 
     df_rect = pd.read_csv(rect_file, sep="\s+")
-    receivers = sorted(df_rect.columns[1:], key=lambda x: int(x[1:]))
+    receivers = df_rect.columns[1:]
 
     df_specfem = pd.read_csv(specfem_file, sep='\s+')
+
+    df_fortran = None
+    if fortran_file:
+        df_fortran = load_fortran_data(fortran_file,recevier_set)
+
+    
+    err = (rect_scale * df_rect - scale * df_fortran).abs() # todo починить
     
 
     ids = defaultdict(int, {name: i+1 for (i, name) in enumerate(receivers)})
@@ -97,11 +103,13 @@ def plot_seismogram(h,recevier_set, v_component):
     plt.plot([], [], color='green', linewidth=1, label='fortran')
     plt.plot([], [], color='black', linewidth=1, label='err')
     
-    for i, name in enumerate(receivers):
+    for i, name in enumerate(df_rect.columns[1:]):
         plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1, color='red')
         plt.plot(df_specfem.iloc[:,0].to_numpy(), specfem_scale * df_specfem[name].to_numpy() + ids[name], linewidth=1, color='blue')
         
-    plt.title(recevier_set + '_' + v_component + f', h = {h}')
+        plt.plot(df_fortran.iloc[:,0].to_numpy(), fortran_scale * df_fortran[recevier_set].to_numpy() + ids[name], linewidth=1, color='green') 
+        # plt.plot(df_rect.iloc[:,0].to_numpy(), -err_gap + err[name].to_numpy() + ids[name], linewidth=1, color='black')
+        plt.title(recevier_set + '_' + v_component + f', h = {h}')
     
     plt.xlabel('Time, s')
     plt.ylabel('Value')
@@ -161,7 +169,7 @@ def interpolate(time:pd.Series, df_ref:pd.DataFrame):
     j=0
     result = pd.DataFrame()
     result['#T'] = time
-    result["A5"] =  0.0
+    result["A1"] =  0.0
     for i in range(len(time)):
         t = time.iloc[i]
         while j < len(df_ref['#T']) - 1 and df_ref.iloc[j,0] < t:
@@ -184,7 +192,7 @@ def interpolate(time:pd.Series, df_ref:pd.DataFrame):
     return result
 
 
-def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
+def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortran_file):
 
     df_rect = pd.DataFrame()
     df_specfem = pd.DataFrame()
@@ -195,6 +203,11 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
     h_values_plot_rect = []
     h_values_plot_specfem = []
     magic_specfem = 41064586571.27474
+    
+    
+    df_fortran = load_fortran_data(fortran_file,receiver_set)
+
+    df_fortran.columns = ['#T', 'A1']
 
     specfem_scale = magic_specfem
     for h in h_arr_rect:
@@ -210,16 +223,16 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
 
-        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']]
-        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A5']]        
+        df_ref = df_fortran
+        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A1']]        
 
         # q1 = df_rect['#T'].quantile(0.25)
         # q2 = df_rect['#T'].quantile(0.75)
         # df_rect = df_rect[(df_rect['#T'] > q1) & (df_rect['#T'] < q2)]
 
         df_ref_to_rect = interpolate(df_rect['#T'], df_ref)
-        rect_err = np.linalg.norm(rect_dt * (df_rect['A5'].values - df_ref_to_rect['A5'].values))
-        # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
+        rect_err = np.linalg.norm(rect_dt * (df_rect['A1'].values - df_ref_to_rect['A1'].values))
+        # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A1'].values - df_ref_to_rect['A1'].values)**2))
 
 
         rect_errors.append(rect_err)
@@ -231,10 +244,10 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
             params = json.load(f)
         
         specfem_dt = params['t_specfem']
-        specfem_file = base_dir + f'specfem/specfem_{receiver_set}_{v_component}.txt'
+        specfem_file = base_dir + f'specfem/specfem_{receiver_set}1_{v_component}.txt'
 
-        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']]
-        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A5']]
+        df_ref = df_fortran
+        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A1']]
 
         # q1 = df_specfem['#T'].quantile(0.25)
         # q2 = df_specfem['#T'].quantile(0.75)
@@ -242,8 +255,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
         df_ref_to_specfem = interpolate(df_specfem['#T'], df_ref)
-        specfem_err = np.linalg.norm(specfem_dt * (df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
-        # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
+        specfem_err = np.linalg.norm(specfem_dt * (df_specfem['A1'].values - df_ref_to_specfem['A1'].values))
+        # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A1'].values - df_ref_to_specfem['A1'].values)**2))
 
         specfem_errors.append(specfem_err)
         h_values_plot_specfem.append(h)
@@ -259,12 +272,20 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
     })
     
 
+    
 
+    plt.figure(figsize=(8, 6), dpi=200)
+    
+    current_yticks = list(plt.yticks()[0])
+    new_yticks = sorted(set(current_yticks + list(df_err_specfem['specfem_err'].values)))
+    
+    plt.yticks(new_yticks)
     plt.plot(df_err_rect['h_rect'].values, df_err_rect['rect_err'].values,'b', label='rect')
     plt.plot(df_err_specfem['h_specfem'].values, df_err_specfem['specfem_err'].values,'r', label='specfem')
     plt.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
     plt.xlabel('h, m')
     plt.ylabel('L2 norm')
+    plt.xticks(list(df_err_rect['h_rect']) + list(df_err_specfem['h_specfem']))
     # plt.xscale('log')
     # plt.yscale('log')
     plt.title(f'Зависимость ошибки от шага сетки \n {receiver_set}_{v_component}')
@@ -278,31 +299,35 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
 
 
-def plot_time(h_arr:List):
+def plot_time(h_arr_rect:List, h_arr_specfem:List):
 
     base_rect_file = 'rect_time.txt'
     base_specfem_file = 'specfem_time.txt'
-    h_arr = h_arr[:-1]
 
     specfem_time = []
     rect_time = []
 
-    for h in h_arr:
+    for h in h_arr_rect:
 
         base_dir = f'data/{h}/'
 
         df_rect = read_time_file(base_dir + base_rect_file)
-        df_specfem = read_time_file(base_dir + base_specfem_file)
-        specfem_time.append(df_specfem.loc[df_specfem['metric'] == 'real', 'total_seconds'].values[0])
         rect_time.append(df_rect.loc[df_rect['metric'] == 'real', 'total_seconds'])
 
-        print(df_rect)
-        print(df_specfem)
-    
-    plt.plot(h_arr,rect_time, 'b', label='rect')
-    plt.plot(h_arr,specfem_time,'r', label='specfem')
+
+
+
+    for h in h_arr_specfem:
+
+        base_dir = f'data/{h}/'
+
+        df_specfem = read_time_file(base_dir + base_specfem_file)
+        specfem_time.append(df_specfem.loc[df_specfem['metric'] == 'real', 'total_seconds'].values[0])
+
+    plt.plot(h_arr_rect,rect_time, 'b', label='rect')
+    plt.plot(h_arr_specfem,specfem_time,'r', label='specfem')
     plt.legend()
-    plt.xticks(h_arr)
+    # plt.xticks(h_arr_)
     plt.grid(True)
     plt.xlabel('h, m')
     plt.ylabel('real time, s')
@@ -310,17 +335,41 @@ def plot_time(h_arr:List):
     plt.savefig('png/time.png')
 
 
+def load_fortran_data(fortran_file,receiver) -> pd.DataFrame:
+
+    dt = 0.005
+    d = np.loadtxt(fortran_file)
+    t = d[:, 0]
+    
+    d_a = d[:, 1]
+    d_b = d[:, 2]
+    
+
+    g_a = np.copy(d_a)
+    g_a[1:-1] = -d_a[0:-2] + d_a[2:]
+    g_a *= 1.0 / 2 / dt
+    
+    g_b = np.copy(d_b)
+    g_b[1:-1] = -d_b[0:-2] + d_b[2:]
+    g_b *= 1.0 / 2 / dt
+
+    # Todo переписать это
+    if receiver == 'A':
+        return pd.DataFrame({'#T': t, 'A': -g_a})
+    if receiver == 'B':
+        return pd.DataFrame({'#T': t, 'B': -g_b})
+
 
 def plot_data(h):
 
     base_dir = f'data/{h}/'
-    rect_A_receivers = sorted(glob.glob(base_dir + 'rect/A_vx.txt'))
-    # rect_B_receivers = glob.glob(base_dir + 'rect/point_savers/B*.txt')
+    rect_A_receivers = glob.glob(base_dir + 'rect/point_savers/A*.txt')
+    rect_B_receivers = glob.glob(base_dir + 'rect/point_savers/B*.txt')
 
     # Теперь в data/rect/лежат A_vx.txt и проч.
-    for file in rect_A_receivers:    
+    for file in rect_A_receivers + rect_B_receivers:    
         proccess_rect(file, 'vx')
-        # proccess_rect(file, 'vy')
+        proccess_rect(file, 'vy')
 
     #todo
     rect_A_receivers_vx = glob.glob(base_dir + 'rect/A_vx.txt')
@@ -335,10 +384,16 @@ def plot_data(h):
     specfem_B_receivers_vz = glob.glob(base_dir + 'specfem/specfem_B_vz.txt')
 
     for file in specfem_A_receivers_vx + specfem_A_receivers_vz:
-        proccess_specfem(file, None)
+        proccess_specfem(file, ['#T', 'A1'])
 
-    # for file in specfem_B_receivers_vx + specfem_B_receivers_vz:
-    #     proccess_specfem(file, None)
+    for file in specfem_B_receivers_vx + specfem_B_receivers_vz:
+        proccess_specfem(file, ['#T', 'B1'])
 
-    plot_seismogram(h,'A', 'vx')
-    # plot_seismogram(h,'A', 'vy')
+
+
+
+
+    plot_seismogram(h,'B', 'vx', fortran_file='fortran/Ux_file_an')
+    plot_seismogram(h,'B', 'vy', fortran_file='fortran/Uz_file_an')
+    plot_seismogram(h,'A', 'vx',fortran_file='fortran/Ux_file_an')
+    plot_seismogram(h,'A', 'vy', fortran_file='fortran/Uz_file_an')
