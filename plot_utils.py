@@ -194,10 +194,20 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
     specfem_errors = []
     h_values_plot_rect = []
     h_values_plot_specfem = []
-    magic_specfem = 41064586571.27474
 
-    specfem_scale = magic_specfem
+
+
     for h in h_arr_rect:
+
+        rho = 1500
+        c = 3000
+        magic = c**2 * rho / h**2 * np.pi / 41064586571.27474
+        print(f'magic = {magic}')
+        scale = 10e13 
+        rect_scale = scale * magic
+        specfem_scale = scale 
+
+
 
         base_dir = f'data/{h}/'
         with open(base_dir + 'params.json') as f:
@@ -210,22 +220,32 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
 
-        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']]
-        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A5']]        
+        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']] * specfem_scale
+        df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A5']] * rect_scale
 
         # q1 = df_rect['#T'].quantile(0.25)
         # q2 = df_rect['#T'].quantile(0.75)
         # df_rect = df_rect[(df_rect['#T'] > q1) & (df_rect['#T'] < q2)]
 
         df_ref_to_rect = interpolate(df_rect['#T'], df_ref)
-        rect_err = np.linalg.norm(rect_dt * (df_rect['A5'].values - df_ref_to_rect['A5'].values))
-        # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
+        # rect_err = rect_dt * np.linalg.norm( (df_rect['A5'].values - df_ref_to_rect['A5'].values))
+        rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
 
 
         rect_errors.append(rect_err)
         h_values_plot_rect.append(h)
 
     for h in h_arr_specfem:
+
+        rho = 1500
+        c = 3000
+        magic = c**2 * rho / h**2 * np.pi / 41064586571.27474
+        print(f'magic = {magic}')
+        scale = 10e13 
+        rect_scale = scale * magic
+        specfem_scale = scale 
+
+
         base_dir = f'data/{h}/'
         with open(base_dir + 'params.json') as f:
             params = json.load(f)
@@ -233,8 +253,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
         specfem_dt = params['t_specfem']
         specfem_file = base_dir + f'specfem/specfem_{receiver_set}_{v_component}.txt'
 
-        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']]
-        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A5']]
+        df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']] * specfem_scale
+        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A5']] * rect_scale
 
         # q1 = df_specfem['#T'].quantile(0.25)
         # q2 = df_specfem['#T'].quantile(0.75)
@@ -242,8 +262,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
         df_ref_to_specfem = interpolate(df_specfem['#T'], df_ref)
-        specfem_err = np.linalg.norm(specfem_dt * (df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
-        # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
+        # specfem_err = specfem_dt * np.linalg.norm((df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
+        specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
 
         specfem_errors.append(specfem_err)
         h_values_plot_specfem.append(h)
