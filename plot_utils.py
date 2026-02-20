@@ -223,13 +223,18 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
         df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']] * specfem_scale
         df_rect = pd.read_csv(rect_file, sep="\s+")[['#T', 'A5']] * rect_scale
 
+        print(f"\n rect h={h}")
+        print(f"rect_scale = {rect_scale}, specfem_scale = {specfem_scale}")
+        print(f"df_ref min/max/mean: {df_ref['A5'].min():.3e} / {df_ref['A5'].max():.3e} / {df_ref['A5'].mean():.3e}")
+        print(f"df_rect min/max/mean: {df_rect['A5'].min():.3e} / {df_rect['A5'].max():.3e} / {df_rect['A5'].mean():.3e}")
+
         # q1 = df_rect['#T'].quantile(0.25)
         # q2 = df_rect['#T'].quantile(0.75)
         # df_rect = df_rect[(df_rect['#T'] > q1) & (df_rect['#T'] < q2)]
 
         df_ref_to_rect = interpolate(df_rect['#T'], df_ref)
-        # rect_err = rect_dt * np.linalg.norm( (df_rect['A5'].values - df_ref_to_rect['A5'].values))
-        rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
+        rect_err = rect_dt * np.linalg.norm( (df_rect['A5'].values - df_ref_to_rect['A5'].values))
+        # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A5'].values - df_ref_to_rect['A5'].values)**2))
 
 
         rect_errors.append(rect_err)
@@ -254,7 +259,12 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
         specfem_file = base_dir + f'specfem/specfem_{receiver_set}_{v_component}.txt'
 
         df_ref = pd.read_csv(f'specfem/reference_{receiver_set}_{v_component}.txt', sep="\s+")[['#T', 'A5']] * specfem_scale
-        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A5']] * rect_scale
+        df_specfem = pd.read_csv(specfem_file, sep='\s+')[['#T', 'A5']] * specfem_scale
+
+        print(f"\n specfem h={h}")
+        print(f"rect_scale = {rect_scale}, specfem_scale = {specfem_scale}")
+        print(f"df_ref min/max/mean: {df_ref['A5'].min():.3e} / {df_ref['A5'].max():.3e} / {df_ref['A5'].mean():.3e}")
+        print(f"df_specfem min/max/mean: {df_specfem['A5'].min():.3e} / {df_specfem['A5'].max():.3e} / {df_specfem['A5'].mean():.3e}")
 
         # q1 = df_specfem['#T'].quantile(0.25)
         # q2 = df_specfem['#T'].quantile(0.75)
@@ -262,8 +272,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component):
 
         
         df_ref_to_specfem = interpolate(df_specfem['#T'], df_ref)
-        # specfem_err = specfem_dt * np.linalg.norm((df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
-        specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
+        specfem_err = specfem_dt * np.linalg.norm((df_specfem['A5'].values - df_ref_to_specfem['A5'].values))
+        # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A5'].values - df_ref_to_specfem['A5'].values)**2))
 
         specfem_errors.append(specfem_err)
         h_values_plot_specfem.append(h)
