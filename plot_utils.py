@@ -94,17 +94,15 @@ def plot_seismogram(h,recevier_set, v_component):
     plt.figure(figsize=(15, 8))
     plt.plot([], [], color='red', linewidth=1, label='rect')
     plt.plot([], [], color='blue', linewidth=1, label='specfem')
-    plt.plot([], [], color='green', linewidth=1, label='fortran')
-    plt.plot([], [], color='black', linewidth=1, label='err')
-    
+    receivers.remove('A10')
     for i, name in enumerate(receivers):
-        plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1, color='red')
+        plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1.5, color='red')
         plt.plot(df_specfem.iloc[:,0].to_numpy(), specfem_scale * df_specfem[name].to_numpy() + ids[name], linewidth=1, color='blue')
         
-    plt.title(recevier_set + '_' + v_component + f', h = {h}')
+    # plt.title(recevier_set + '_' + v_component + f', h = {h}')
     
     plt.xlabel('Time, s')
-    plt.ylabel('Value')
+    plt.ylabel('Receiver id')
     plt.legend(loc='upper right')
 
     png_dir = 'png/'
