@@ -1,4 +1,7 @@
+terminate called after throwing an instance of 'std::logic_error'
+  what():  loadBinaryData: Can't open contact file "grids/Vp.bin".
+rect/run.sh: строка 30: 30975 Аварийный останов         (образ памяти сброшен на диск) ~/new_rect/rect/build/rect ./earth.conf
 
-real	0m18.234s
-user	0m18.169s
-sys	0m0.064s
+real	0m0.159s
+user	0m0.051s
+sys	0m0.009s

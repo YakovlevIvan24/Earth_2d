@@ -1,5 +1,6 @@
 import numpy as np
 import json
+from read_mars import interpolate
 def color_tf(condition):
     return f"\033[3{1 + int(condition)}m{condition}\033[0m"
 
@@ -136,6 +137,23 @@ def Q1(t):
     return r * np.array([np.cos(theta), np.sin(theta)])
 
 # -------------------- Сетка --------------------
+
+x_center = []
+y_center = []
+z_center = []
+
+for i in range(size_y):
+    for j in range(size_x):
+        x,y = origin_x + j * h_R, origin_y + i * h_R
+        x_center.append(x)
+        y_center.append(y)
+        z_center.append(0)
+
+np.array(x_center).flatten().astype('f').tofile('grids/x_center.bin')
+np.array(y_center).flatten().astype('f').tofile('grids/y_center.bin')
+np.array(z_center).flatten().astype('f').tofile('grids/z_center.bin')
+
+
 ksi_arr = []
 eta_arr = []
 dzeta_arr = []
@@ -290,6 +308,39 @@ size_recievers_rad = (1,N_receivers_rad,1)
 sp1x, sp1y = 25000, 0
 
 # -------------------- Генерация конфигурационного файла --------------------
+
+
+# with open('../params.json') as f:
+#     params = json.load(f)
+
+# params['n_r'] = y_n
+# params['n_theta'] = x_n
+
+files_external = ['grids/x_external.bin', 'grids/y_external.bin', 'grids/z_external.bin']
+
+size_external = (y_n, x_n)
+# rho = interpolate(files_external, 'density',size_external, 'external')
+# cz = interpolate(files_external, 'Vp', size_external, 'external')
+# cb = interpolate(files_external, 'Vs', size_external, 'external')
+
+
+size_center = (size_y, size_x)
+files_center = ['grids/x_center.bin', 'grids/y_center.bin', 'grids/z_center.bin']
+# interpolate(files_center, 'density',size_center, 'center')
+# interpolate(files_center, 'Vp', size_center, 'center')
+# interpolate(files_center, 'Vs', size_center, 'center')
+
+rho = interpolate(files_external, 'rho',size_external, 'external')
+cz = interpolate(files_external, 'c1', size_external, 'external')
+cb = interpolate(files_external, 'c2', size_external, 'external')
+
+rho = interpolate(files_center, 'rho',size_center, 'center')
+cz = interpolate(files_center, 'c1', size_center, 'center')
+cb = interpolate(files_center, 'c2', size_center, 'center')
+
+
+
+
 template = ""
 with open("earth_template.conf") as f:
     template = f.read()
@@ -297,7 +348,7 @@ with open("earth_template.conf") as f:
 new_conf = template.format(
     dt                         = f"dt = {dt}",
     steps                      = f"steps = {steps}",
-    center_size        = f"size = {size_x}, {size_y}",
+    center_size        = f"size = {size_x}, {size_y}, 1",
     center_origin      = f"origin = {origin_x}, {origin_y}",
     center_spacing     = f"{h_R}",
     center_compression = f"compression = {compression}",

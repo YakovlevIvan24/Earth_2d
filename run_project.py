@@ -9,6 +9,7 @@ from specfem.create_mesh import create_circular_quad_mesh_simple
 import json
 from ricker import create_ricker
 
+
 def create_specfem(h):
     
     n_gll_x = 5
@@ -115,7 +116,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [50]
+    h_arr = [10000]
 
     for h in h_arr:
         
@@ -123,12 +124,12 @@ def run_project():
         create_ricker()
 
         create_rect(h)
-        # run_rect(h)
+        run_rect(h)
         
         # create_specfem(h)
         # run_specfem(h)
 
-        plot_data(h)
+        # plot_data(h)
         pass
 
     h_arr_rect = [25,50,100,200]

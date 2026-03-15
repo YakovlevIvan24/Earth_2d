@@ -2,40 +2,31 @@ Grid grid_from information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	167281
-	Grid dimension:	2
-	Is GPU:	0
-	Is MPI:	0
-	Save coords:	0
-	Save material:	0
-	Material:
-Grid grid_to information:
-	Grid name:	external
-	Grid type:	RectGrid
-	Node type:	EmptyNode
-	Num nodes:	495625
+	Num nodes:	95481
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
 	Save coords:	1
 	Save material:	0
 	Material:
-+---------------------------------------------------------------------------------+
-|                                     WARNING                                     |
-|                                                                                 |
-| AutoSelect interpolation strategy is mainly provided for backward compatibility |
-|   It tries to select fastest applicable strategy for given grid configuration   |
-|                                                                                 |
-|     It is strongly recommended to explicitly choose and configure strategy,     |
-|       as automatically chosen one is quite probably not the best option         |
-+---------------------------------------------------------------------------------+
+Grid grid_to information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	236425
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00908804	0.00908804	0.00908804	0.00908804
+Write result	1	0.0054841	0.0054841	0.0054841	0.0054841
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	495625
+	Num nodes:	236425
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -46,30 +37,68 @@ Grid grid_to information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	167281
+	Num nodes:	95481
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
-	Save coords:	0
+	Save coords:	1
 	Save material:	0
 	Material:
-+---------------------------------------------------------------------------------+
-|                                     WARNING                                     |
-|                                                                                 |
-| AutoSelect interpolation strategy is mainly provided for backward compatibility |
-|   It tries to select fastest applicable strategy for given grid configuration   |
-|                                                                                 |
-|     It is strongly recommended to explicitly choose and configure strategy,     |
-|       as automatically chosen one is quite probably not the best option         |
-+---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Curve2RectStrategy::Apply()	1	0.432373	0.432373	0.432373	0.432373
-Write result	1	0.0679569	0.0679569	0.0679569	0.0679569
+Write result	1	0.0472641	0.0472641	0.0472641	0.0472641
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	495625
+	Num nodes:	236425
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	surface
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	51876
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.0099678	0.0099678	0.0099678	0.0099678
+Grid grid_from information:
+	Grid name:	surface
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	51876
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	236425
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00886583	0.00886583	0.00886583	0.00886583
+Grid grid_from information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	236425
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -87,22 +116,13 @@ Grid grid_to information:
 	Save coords:	1
 	Save material:	0
 	Material:
-+---------------------------------------------------------------------------------+
-|                                     WARNING                                     |
-|                                                                                 |
-| AutoSelect interpolation strategy is mainly provided for backward compatibility |
-|   It tries to select fastest applicable strategy for given grid configuration   |
-|                                                                                 |
-|     It is strongly recommended to explicitly choose and configure strategy,     |
-|       as automatically chosen one is quite probably not the best option         |
-+---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000108957	0.000108957	0.000108957	0.000108957
+Write result	1	8.89301e-05	8.89301e-05	8.89301e-05	8.89301e-05
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	495625
+	Num nodes:	236425
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -120,14 +140,5 @@ Grid grid_to information:
 	Save coords:	1
 	Save material:	0
 	Material:
-+---------------------------------------------------------------------------------+
-|                                     WARNING                                     |
-|                                                                                 |
-| AutoSelect interpolation strategy is mainly provided for backward compatibility |
-|   It tries to select fastest applicable strategy for given grid configuration   |
-|                                                                                 |
-|     It is strongly recommended to explicitly choose and configure strategy,     |
-|       as automatically chosen one is quite probably not the best option         |
-+---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	5.79357e-05	5.79357e-05	5.79357e-05	5.79357e-05
+Write result	1	8.98838e-05	8.98838e-05	8.98838e-05	8.98838e-05

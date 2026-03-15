@@ -1,4 +1,4 @@
 png
 specfem/OUTPUT_FILES
 rect/interpolation
-rect/grids
+vtk/
