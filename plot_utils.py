@@ -53,7 +53,7 @@ def proccess_rect(file_to_read, col=None):
         columns_names += [f'B{i}' for i in reversed(range(1,columns_len))]
 
     df_read.columns = columns_names
-
+    print(file_to_write)
     df_read.to_csv(file_to_write, sep=' ', index=False, float_format="%.6e")
     # print(df_read)
 
@@ -74,15 +74,15 @@ def get_unique_filename(directory, filename):
 def plot_seismogram(h,recevier_set, v_component):
 
     rect_file = f'data/{h}/rect/rect_{recevier_set}_{v_component}.txt'
-    specfem_file = f'data/{h}/specfem/specfem_{recevier_set}_{v_component}.txt'
+    specfem_file = f'../rect_A_vx.txt'
     
     rho = 1500
     c = 3000
     magic = c**2 * rho / h**2 * np.pi / 41064586571.27474
     print(f'magic = {magic}')
-    scale = 10e13 
+    scale = 3*10e20
     rect_scale = scale * magic
-    specfem_scale = scale 
+    specfem_scale = rect_scale 
 
     df_rect = pd.read_csv(rect_file, sep="\s+")
     receivers = sorted(df_rect.columns[1:], key=lambda x: int(x[1:]))
@@ -104,7 +104,7 @@ def plot_seismogram(h,recevier_set, v_component):
     plt.xlabel('Time, s')
     plt.ylabel('Receiver id')
     plt.legend(loc='upper right')
-
+    plt.xlim([2000,3000])
     png_dir = 'png/'
     os.makedirs(png_dir, exist_ok=True)
     
@@ -350,6 +350,7 @@ def plot_data(h):
         proccess_rect(file, 'vx')
         # proccess_rect(file, 'vy')
 
+    proccess_rect('../A_vx_topo_mars.txt', 'vx')
     #todo
     rect_A_receivers_vx = glob.glob(base_dir + 'rect/A_vx.txt')
     rect_A_receivers_vz = glob.glob(base_dir + 'rect/A_vz.txt')

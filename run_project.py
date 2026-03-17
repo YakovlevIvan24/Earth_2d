@@ -124,12 +124,12 @@ def run_project():
         create_ricker()
 
         create_rect(h)
-        run_rect(h)
+        # run_rect(h)
         
         # create_specfem(h)
         # run_specfem(h)
 
-        # plot_data(h)
+        plot_data(h)
         pass
 
     h_arr_rect = [25,50,100,200]

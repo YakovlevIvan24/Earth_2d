@@ -18,8 +18,8 @@ mkdir ../data/$h/rect/point_savers
 rm -f ../data/$h/rect_time.txt
 touch ../data/$h/rect_time.txt
 
-# direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/center_external.cfg | tee output-run.txt
-# direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/center_external.cfg | tee -a output-run.txt
+direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/center_external.cfg | tee output-run.txt
+direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/center_external.cfg | tee -a output-run.txt
 
 # direction=1 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/external_surface.cfg | tee -a output-run.txt
 # direction=3 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/external_surface.cfg | tee -a output-run.txt
