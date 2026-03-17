@@ -94,6 +94,36 @@ print(f"{color_tf(size_x % 2 == 1 and size_y % 2 == 1)}    Количество 
 A = 1.0 * 1e3  # амплитуда волны
 k = 5     # количество волн вдоль окружности
 
+
+file_data = 'megr90n000eb.img'
+
+data_shape = (2880,5760)
+offset = 3396000
+
+sector_deg = 0.25
+sector_rad = sector_deg / 180 * np.pi
+
+# центр сектора — например, theta = 0
+theta_center = 0
+
+
+data = np.fromfile(file_data, dtype='>i2').reshape(data_shape).astype(float)
+data += offset
+# print(data)
+dtheta = 1/16 / 180 * np.pi
+olymp_deg = 226.2 / 180 * np.pi
+olymp_idx = int(olymp_deg / dtheta)
+olymp_idx_second = int(int(olymp_idx + 5760 / 2) % 5760)
+print(olymp_idx)
+r = np.concatenate([data[:,olymp_idx], data[::-1,olymp_idx_second]])
+
+
+Theta = np.linspace(0, 2*np.pi, len(r))
+
+
+
+
+
 # -------------------- Создание сетки кольца --------------------
 def kuns(x, y):
     P0 = Q0(0)
@@ -111,10 +141,27 @@ def Q2(t):
 
 # верхняя окружность (внешняя волнистая)
 def Q3(t):
-    theta = 2 * np.pi * t
-    r_outer = R
-    return r_outer * np.array([np.cos(theta), np.sin(theta)])
+    if np.isscalar(t):
+        idx = np.argmin(np.abs(2*np.pi*t - Theta))
+        prev_idx = idx - 1 if idx != 0 else 0
+    else:
+        idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
+        prev_idx = [i - 1 if i != 0 else 0 for i in idx]
+    # idx = ((t * len(r)) % len(r)).astype(int)
+    theta1 = 2*np.pi * t 
+    # idx = np.array([np.argmin(v - Theta) for v in t])
+    
+    # r_outer = (r[idx] + r[prev_idx]) / 2
+    r_outer = r[idx]
+    # dtheta = Theta[idx]
+    # print(t)
+    # print(idx)
+    ans = r_outer * np.array([np.cos(theta1), np.sin(theta1)])
+    # print(np.linalg.norm(ans))
+    return ans
 
+print(np.max(r))
+print(np.min(r))
 # def Q3(t):
 #     theta = 2 * np.pi * t
 #     r_outer = R + A * np.sin(k * theta)
@@ -158,7 +205,6 @@ ksi_arr = []
 eta_arr = []
 dzeta_arr = []
 
-# todo: Спросить у Никиты почему так
 R_middle = (R + R_in) / 2
 x_n = 4*size_x + 1  # шаг по окружности
 y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
@@ -181,12 +227,12 @@ saver_B_points = []
 for y in np.linspace(0, 1, y_n):           # вдоль радиуса
     for x in np.linspace(1, 0, x_n):       # вдоль окружности
         P = kuns(x, y)
-        dist_A = np.linalg.norm(A_receivers - P, axis=1)
-        if any(dist_A < eps):
+        dist_A = np.linalg.norm(A_receivers - P, axis=1) # <- PROBLEM
+        if np.any(dist_A < eps):
             saver_A_points.append(P) 
 
         dist_B = np.linalg.norm(B_receivers - P, axis=1)
-        if any(dist_B < eps_b):
+        if np.any(dist_B < eps_b):
             saver_B_points.append(P) 
 
         ksi_arr.append(P[0])
@@ -271,7 +317,7 @@ np.array(z_res).astype('f').tofile(f"./grids/z_receivers_B.bin")
 
 
 N_receivers_rad = 10
-radial = Q3(0)
+radial = Q3(np.array([0]))
 x_res_1 = np.linspace(R_in, radial[0], N_receivers_rad)
 y_res_1 = np.full_like(x_res_1, radial[1])
 
