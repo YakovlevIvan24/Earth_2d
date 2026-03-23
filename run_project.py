@@ -18,7 +18,7 @@ def create_specfem(h):
     # h_specfem = h * (n_gll_x - 1)**1
     h_specfem = h
     L = 40000
-    n_elements = int(L/4/h)
+    n_elements = int(L/h)
     with open("params.json", "r", encoding='utf-8') as f:
         params = json.load(f)
 
@@ -156,7 +156,7 @@ def set_params(h):
 # 300,350,600
 def run_project():
 
-    h_arr = [150]
+    h_arr = []
 
     for h in h_arr:
         
@@ -169,13 +169,12 @@ def run_project():
         # create_specfem(h)
         # run_specfem(h)
 
-        # plot_data(h)
+        plot_data(h)
         pass
 
-    h_arr_rect = [10,25,50,100,200,400]
+    h_arr_rect = [10,25,50,100,200]
     h_arr_specfem = [150,200,300,350,400,500,600]
     plot_err(h_arr_rect, h_arr_specfem,'A','vx', 'fortran/Ux_file_an')
     plot_time(h_arr_rect, h_arr_specfem)
-
 
 run_project()

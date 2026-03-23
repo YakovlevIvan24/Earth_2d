@@ -1,19 +1,19 @@
 {
     "R": 25000.0,
     "R_in": 10000.0,
-    "h_R": 2000,
+    "h_R": 300,
     "x0": 0,
     "y0": 0,
     "R_receivers": 8,
     "gauss_w": 3,
-    "T": 15,
+    "T": 11,
     "cfl": 0.5,
-    "t_rect": 0.025,
-    "t_specfem": 0.0015625,
+    "t_rect": 0.024943310657596373,
+    "t_specfem": 0.0015622780854992189,
     "c_p": 3000,
     "c_s": 2000,
     "f0": 0.96,
     "delay": 2,
-    "n_steps_rect": 601,
-    "n_steps_specfem": 9601
+    "n_steps_rect": 442,
+    "n_steps_specfem": 7042
 }

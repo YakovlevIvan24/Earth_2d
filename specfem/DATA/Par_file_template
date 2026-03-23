@@ -156,7 +156,7 @@ seismotype                      = 1              # several values can be chosen.
 # every how many time steps we save the seismograms
 # (costly, do not use a very small value; if you use a very large value that is larger than the total number
 #  of time steps of the run, the seismograms will automatically be saved once at the end of the run anyway)
-NTSTEP_BETWEEN_OUTPUT_SEISMOS   = 100000
+NTSTEP_BETWEEN_OUTPUT_SEISMOS   = 1
 
 # set to n to reduce the sampling rate of output seismograms by a factor of n
 # defaults to 1, which means no down-sampling
@@ -197,7 +197,7 @@ record_at_surface_same_vertical = .false.        # receivers inside the medium o
 
 # second receiver set
 nrec                            = 1             # number of receivers
-xdeb                            = 12000         # first receiver x in meters
+xdeb                            = 6000         # first receiver x in meters
 zdeb                            = 10000          # first receiver z in meters
 xfin                            = 800.0          # last receiver x in meters (ignored if only one receiver)
 zfin                            = 0.             # last receiver z in meters (ignored if only one receiver)

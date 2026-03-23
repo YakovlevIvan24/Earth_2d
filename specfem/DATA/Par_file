@@ -21,10 +21,10 @@ NPROC                           = 1              # number of processes
 
 # time step parameters
 # total number of time steps
-NSTEP                           = 9601
+NSTEP                           = 2113
 
 # duration of a time step (see section "How to choose the time step" of the manual for how to do this)
-DT                              = 0.0015625
+DT                              = 0.005208333333333333
 
 # time stepping
 # 1 = Newmark (2nd order), 2 = LDDRK4-6 (4th-order 6-stage low storage Runge-Kutta), 3 = classical RK4 4th-order 4-stage Runge-Kutta
@@ -156,7 +156,7 @@ seismotype                      = 1              # several values can be chosen.
 # every how many time steps we save the seismograms
 # (costly, do not use a very small value; if you use a very large value that is larger than the total number
 #  of time steps of the run, the seismograms will automatically be saved once at the end of the run anyway)
-NTSTEP_BETWEEN_OUTPUT_SEISMOS   = 100000
+NTSTEP_BETWEEN_OUTPUT_SEISMOS   = 1
 
 # set to n to reduce the sampling rate of output seismograms by a factor of n
 # defaults to 1, which means no down-sampling
@@ -197,7 +197,7 @@ record_at_surface_same_vertical = .false.        # receivers inside the medium o
 
 # second receiver set
 nrec                            = 1             # number of receivers
-xdeb                            = 12000         # first receiver x in meters
+xdeb                            = 6000         # first receiver x in meters
 zdeb                            = 10000          # first receiver z in meters
 xfin                            = 800.0          # last receiver x in meters (ignored if only one receiver)
 zfin                            = 0.             # last receiver z in meters (ignored if only one receiver)
@@ -376,8 +376,8 @@ interfacesfile                  = interfaces.dat
 # geometry of the model (origin lower-left corner = 0,0) and mesh description
 xmin                            = -20000.d0           # abscissa of left side of the model
 xmax                            = 20000.d0        # abscissa of right side of the model
-nx                              = 66             # number of elements along X
-nz                              = 66             # number of elements along Z
+nx                              = 80             # number of elements along X
+nz                              = 80             # number of elements along Z
 # absorbing boundary parameters (see absorbing_conditions above)
 absorbbottom                    = .false.
 absorbright                     = .true.
@@ -387,7 +387,7 @@ absorbleft                      = .false.
 # define the different regions of the model in the (nx,nz) spectral-element mesh
 nbregions                       = 1              # then set below the different regions and model number for each region
 # format of each line: nxmin nxmax nzmin nzmax material_number
-1 66 1 66 1
+1 80 1 80 1
 
 #-----------------------------------------------------------
 #

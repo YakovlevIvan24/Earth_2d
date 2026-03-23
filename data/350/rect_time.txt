@@ -1,4 +1,4 @@
 
-real	0m0.931s
-user	0m0.900s
-sys	0m0.031s
+real	0m0.191s
+user	0m0.182s
+sys	0m0.005s

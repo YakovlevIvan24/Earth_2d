@@ -197,7 +197,11 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     df_rect = pd.DataFrame()
     df_specfem = pd.DataFrame()
     df_err = pd.DataFrame()
+    base_rect_file = 'rect_time.txt'
+    base_specfem_file = 'specfem_time.txt'
 
+    rect_time = []
+    specfem_time = []
     rect_errors = []
     specfem_errors = []
     h_values_plot_rect = []
@@ -248,6 +252,8 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
         # rect_err = np.sqrt(rect_dt * np.sum((df_rect['A1'].values - df_ref_to_rect['A1'].values)**2))
 
 
+        df_rect = read_time_file(base_dir + base_rect_file)
+        rect_time.append(df_rect.loc[df_rect['metric'] == 'real', 'total_seconds'])
         rect_errors.append(rect_err)
         h_values_plot_rect.append(h)
 
@@ -285,18 +291,23 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
         df_ref_to_specfem = interpolate(df_specfem['#T'], df_ref)
         specfem_err = np.linalg.norm(specfem_dt * (df_specfem['A1'].values - df_ref_to_specfem['A1'].values))
         # specfem_err = np.sqrt(specfem_dt * np.sum((df_specfem['A1'].values - df_ref_to_specfem['A1'].values)**2))
-
+        
+        df_specfem = read_time_file(base_dir + base_specfem_file)
+        specfem_time.append(df_specfem.loc[df_specfem['metric'] == 'real', 'total_seconds'].values[0])
+        
         specfem_errors.append(specfem_err)
         h_values_plot_specfem.append(h)
     
     df_err_rect = pd.DataFrame({
         'h_rect': h_values_plot_rect,
         'rect_err': rect_errors,
+        'rect_time':rect_time
     })
 
     df_err_specfem = pd.DataFrame({
         'h_specfem': h_values_plot_specfem,
-        'specfem_err': specfem_errors
+        'specfem_err': specfem_errors,
+        'specfem_time':specfem_time
     })
     
 
@@ -307,23 +318,39 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     current_yticks = list(plt.yticks()[0])
     new_yticks = sorted(set(current_yticks + list(df_err_specfem['specfem_err'].values)))
     
-    plt.yticks(new_yticks)
+    # plt.yticks(new_yticks)
     plt.plot(df_err_rect['h_rect'].values, df_err_rect['rect_err'].values,'b', label='rect')
     plt.plot(df_err_specfem['h_specfem'].values, df_err_specfem['specfem_err'].values,'r', label='specfem')
     plt.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
     plt.xlabel('h, m')
     plt.ylabel('L2 norm')
-    plt.xticks(list(df_err_rect['h_rect']) + list(df_err_specfem['h_specfem']))
+    # plt.xticks(list(df_err_rect['h_rect']) + list(df_err_specfem['h_specfem']))
     # plt.xscale('log')
     # plt.yscale('log')
-    plt.title(f'Зависимость ошибки от шага сетки \n {receiver_set}_{v_component}')
+    # plt.title(f'Зависимость ошибки от шага сетки \n {receiver_set}_{v_component}')
     plt.legend()
     plt.grid(True)
     plt.savefig('png/err.png')
     
-    
-    
+
     plt.show()
+    plt.close()
+
+
+    plt.plot(df_err_rect['rect_time'].values, df_err_rect['rect_err'].values,'b', label='rect')
+    plt.plot(df_err_specfem['specfem_time'].values, df_err_specfem['specfem_err'].values,'r', label='specfem')
+    plt.ticklabel_format(axis='y', style='sci', scilimits=(0,0))
+    plt.xlabel('time, c')
+    plt.ylabel('L2 norm')
+    # plt.xticks(list(df_err_rect['h_rect']) + list(df_err_specfem['h_specfem']))
+    # plt.xscale('log')
+    # plt.yscale('log')
+    # plt.title(f'Зависимость ошибки от времени Расчета \n {receiver_set}_{v_component}')
+    # plt.yscale('log')
+    plt.legend()
+    plt.grid(True)
+    plt.savefig('png/err(t).png')
+    plt.close()
 
 
 
@@ -357,11 +384,12 @@ def plot_time(h_arr_rect:List, h_arr_specfem:List):
     plt.legend()
     # plt.xticks(h_arr_)
     plt.grid(True)
+    plt.yscale('log')
     plt.xlabel('h, m')
     plt.ylabel('real time, s')
-    plt.title('График зависимости времени расчета от шага сетки')
+    # plt.title('График зависимости времени расчета от шага сетки')
     plt.savefig('png/time.png')
-
+    
 
 def load_fortran_data(fortran_file,receiver) -> pd.DataFrame:
 
