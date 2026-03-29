@@ -104,7 +104,7 @@ def plot_seismogram(h,recevier_set, v_component):
     plt.xlabel('Time, s')
     plt.ylabel('Receiver id')
     plt.legend(loc='upper right')
-    plt.xlim([2000,3000])
+    plt.xlim([1000,2000])
     png_dir = 'png/'
     os.makedirs(png_dir, exist_ok=True)
     

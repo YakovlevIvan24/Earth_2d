@@ -116,7 +116,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [10000]
+    h_arr = [4000]
 
     for h in h_arr:
         
@@ -124,14 +124,13 @@ def run_project():
         create_ricker()
 
         create_rect(h)
-        # run_rect(h)
+        run_rect(h)
         
         # create_specfem(h)
         # run_specfem(h)
 
         plot_data(h)
         pass
-
     h_arr_rect = [25,50,100,200]
     h_arr_specfem = [200,300,400,500,600,1000]
     # plot_err(h_arr_rect, h_arr_specfem,'A','vx')

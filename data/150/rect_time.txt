@@ -1,0 +1,7 @@
+terminate called after throwing an instance of 'std::logic_error'
+  what():  SinglePointSaver::prepareGrid: can't found node with the given coordinates.
+rect/run.sh: строка 18:  8301 Аварийный останов         (образ памяти сброшен на диск) ~/new_rect/rect/build/rect ./earth.conf
+
+real	0m0.191s
+user	0m0.015s
+sys	0m0.012s
