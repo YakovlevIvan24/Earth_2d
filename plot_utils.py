@@ -66,8 +66,8 @@ def get_unique_filename(directory, filename):
 
 def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
 
-    rect_file = f'data/{h}/rect/rect_{recevier_set}_{v_component}.txt'
-    specfem_file = f'data/{h}/specfem/specfem_{recevier_set}1_{v_component}.txt'
+    rect_file = f'data/25/rect/rect_{recevier_set}_{v_component}.txt'
+    specfem_file = f'data/100/specfem/specfem_{recevier_set}1_{v_component}.txt'
     
     rho = 1500
     c = 3000
@@ -101,7 +101,7 @@ def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
     plt.plot([], [], color='red', linewidth=1, label='rect')
     plt.plot([], [], color='blue', linewidth=1, label='specfem')
     plt.plot([], [], color='green', linewidth=1, label='fortran')
-    plt.plot([], [], color='black', linewidth=1, label='err')
+    # plt.plot([], [], color='black', linewidth=1, label='err')
     
     for i, name in enumerate(df_rect.columns[1:]):
         plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1, color='red')
@@ -109,10 +109,10 @@ def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
         
         plt.plot(df_fortran.iloc[:,0].to_numpy(), fortran_scale * df_fortran[recevier_set].to_numpy() + ids[name], linewidth=1, color='green') 
         # plt.plot(df_rect.iloc[:,0].to_numpy(), -err_gap + err[name].to_numpy() + ids[name], linewidth=1, color='black')
-        plt.title(recevier_set + '_' + v_component + f', h = {h}')
+        # plt.title(recevier_set + '_' + v_component + f', h = {h}')
     
     plt.xlabel('Time, s')
-    plt.ylabel('Value')
+    plt.ylabel('Amplitude')
     plt.legend(loc='upper right')
 
     png_dir = 'png/'
@@ -431,7 +431,7 @@ def plot_data(h):
     rect_A_receivers_vx = glob.glob(base_dir + 'rect/A_vx.txt')
     rect_A_receivers_vz = glob.glob(base_dir + 'rect/A_vz.txt')
     rect_B_receivers_vx = glob.glob(base_dir + 'rect/B_vx.txt')
-    rect_B_receivers_vx = glob.glob(base_dir + 'rect/A_vz.txt')
+    rect_B_receivers_vx = glob.glob(base_dir + 'rect/B_vz.txt')
 
 
     specfem_A_receivers_vx = glob.glob(base_dir + 'specfem/specfem_A_vx.txt')

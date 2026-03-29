@@ -156,7 +156,7 @@ def set_params(h):
 # 300,350,600
 def run_project():
 
-    h_arr = []
+    h_arr = [25]
 
     for h in h_arr:
         
@@ -174,7 +174,7 @@ def run_project():
 
     h_arr_rect = [10,25,50,100,200]
     h_arr_specfem = [150,200,300,350,400,500,600]
-    plot_err(h_arr_rect, h_arr_specfem,'A','vx', 'fortran/Ux_file_an')
+    # plot_err(h_arr_rect, h_arr_specfem,'A','vx', 'fortran/Ux_file_an')
     plot_time(h_arr_rect, h_arr_specfem)
 
 run_project()
