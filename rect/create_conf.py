@@ -116,6 +116,7 @@ olymp_idx = int(olymp_deg / dtheta)
 olymp_idx_second = int(int(olymp_idx + 5760 / 2) % 5760)
 print(olymp_idx)
 r = np.concatenate([data[:,olymp_idx], data[::-1,olymp_idx_second]])
+R = r.mean() - 5000
 pos_x, pos_y = 0, r.mean() - 30000
 
 
@@ -141,29 +142,29 @@ def Q2(t):
     return R_in * np.array([np.cos(theta), np.sin(theta)])
 
 # верхняя окружность (внешняя волнистая)
-def Q3(t):
-    if np.isscalar(t):
-        idx = np.argmin(np.abs(2*np.pi*t - Theta))
-        prev_idx = idx - 1 if idx != 0 else 0
-    else:
-        idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
-        prev_idx = [i - 1 if i != 0 else 0 for i in idx]
-    # idx = ((t * len(r)) % len(r)).astype(int)
-    theta1 = 2*np.pi * t 
-    # idx = np.array([np.argmin(v - Theta) for v in t])
-    
-    # r_outer = (r[idx] + r[prev_idx]) / 2
-    r_outer = r[idx]
-    # dtheta = Theta[idx]
-    # print(t)
-    # print(idx)
-    ans = r_outer * np.array([np.cos(theta1), np.sin(theta1)])
-    # print(np.linalg.norm(ans))
-    return ans
-
 # def Q3(t):
-#     theta = 2 * np.pi * t
-#     return R * np.array([np.cos(theta), np.sin(theta)])
+#     if np.isscalar(t):
+#         idx = np.argmin(np.abs(2*np.pi*t - Theta))
+#         prev_idx = idx - 1 if idx != 0 else 0
+#     else:
+#         idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
+#         prev_idx = [i - 1 if i != 0 else 0 for i in idx]
+#     # idx = ((t * len(r)) % len(r)).astype(int)
+#     theta1 = 2*np.pi * t 
+#     # idx = np.array([np.argmin(v - Theta) for v in t])
+    
+#     # r_outer = (r[idx] + r[prev_idx]) / 2
+#     r_outer = r[idx]
+#     # dtheta = Theta[idx]
+#     # print(t)
+#     # print(idx)
+#     ans = r_outer * np.array([np.cos(theta1), np.sin(theta1)])
+#     # print(np.linalg.norm(ans))
+#     return ans
+
+def Q3(t):
+    theta = 2 * np.pi * t
+    return R * np.array([np.cos(theta), np.sin(theta)])
 
 
 

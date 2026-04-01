@@ -116,7 +116,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [4000]
+    h_arr = [5000]
 
     for h in h_arr:
         
@@ -124,7 +124,7 @@ def run_project():
         create_ricker()
 
         create_rect(h)
-        run_rect(h)
+        # run_rect(h)
         
         # create_specfem(h)
         # run_specfem(h)

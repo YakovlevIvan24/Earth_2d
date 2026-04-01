@@ -2,7 +2,7 @@ Grid grid_from information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	576081
+	Num nodes:	370881
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -13,7 +13,7 @@ Grid grid_to information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	1448975
+	Num nodes:	923925
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -30,12 +30,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.0132699	0.0132699	0.0132699	0.0132699
+Write result	1	0.01002	0.01002	0.01002	0.01002
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	1448975
+	Num nodes:	923925
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -46,7 +46,7 @@ Grid grid_to information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	576081
+	Num nodes:	370881
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -62,3 +62,71 @@ Grid grid_to information:
 |     It is strongly recommended to explicitly choose and configure strategy,     |
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.209697	0.209697	0.209697	0.209697
+Grid grid_from information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	923925
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	receivers_B
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	12
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	7.70092e-05	7.70092e-05	7.70092e-05	7.70092e-05
+Grid grid_from information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	923925
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	receivers_A
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	14
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
++---------------------------------------------------------------------------------+
+|                                     WARNING                                     |
+|                                                                                 |
+| AutoSelect interpolation strategy is mainly provided for backward compatibility |
+|   It tries to select fastest applicable strategy for given grid configuration   |
+|                                                                                 |
+|     It is strongly recommended to explicitly choose and configure strategy,     |
+|       as automatically chosen one is quite probably not the best option         |
++---------------------------------------------------------------------------------+
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	8.4877e-05	8.4877e-05	8.4877e-05	8.4877e-05

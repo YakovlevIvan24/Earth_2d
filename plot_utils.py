@@ -74,13 +74,13 @@ def get_unique_filename(directory, filename):
 def plot_seismogram(h,recevier_set, v_component):
 
     rect_file = f'data/{h}/rect/rect_{recevier_set}_{v_component}.txt'
-    specfem_file = f'../rect_A_vx.txt'
+    specfem_file = f'../topo_Data/rect/rect_A_vx.txt'
     
     rho = 1500
     c = 3000
     magic = c**2 * rho / h**2 * np.pi / 41064586571.27474
     print(f'magic = {magic}')
-    scale = 3*10e20
+    scale = 1*10e19
     rect_scale = scale * magic
     specfem_scale = rect_scale 
 
@@ -93,7 +93,7 @@ def plot_seismogram(h,recevier_set, v_component):
     ids = defaultdict(int, {name: i+1 for (i, name) in enumerate(receivers)})
     plt.figure(figsize=(15, 8))
     plt.plot([], [], color='red', linewidth=1, label='rect')
-    plt.plot([], [], color='blue', linewidth=1, label='specfem')
+    plt.plot([], [], color='blue', linewidth=1, label='topo')
     receivers.remove('A10')
     for i, name in enumerate(receivers):
         plt.plot(df_rect.iloc[:,0].to_numpy(), rect_scale * df_rect[name].to_numpy() + ids[name], linewidth=1.5, color='red')
@@ -104,7 +104,8 @@ def plot_seismogram(h,recevier_set, v_component):
     plt.xlabel('Time, s')
     plt.ylabel('Receiver id')
     plt.legend(loc='upper right')
-    plt.xlim([1000,2000])
+    plt.yticks(list(range(len(receivers) + 1)))
+    # plt.xlim([0,1000])
     png_dir = 'png/'
     os.makedirs(png_dir, exist_ok=True)
     
