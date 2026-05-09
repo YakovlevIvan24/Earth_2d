@@ -1,1 +1,0 @@
-/home/user/specfem2d/utils/Gmsh/LibGmsh2Specfem_convert_Gmsh_to_Specfem2D_official.py

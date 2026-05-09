@@ -5,33 +5,10 @@ import glob
 import math
 from plot_utils import *
 import matplotlib.pyplot as plt
-from specfem.create_mesh import create_circular_quad_mesh_simple
 import json
 from ricker import create_ricker
 
 
-def create_specfem(h):
-    
-    n_gll_x = 5
-    # dt <= cfl / c_p  * h_eff
-    # h_eff = h / (n_gll_x - 1)**2
-    
-    # h_specfem = h * (n_gll_x - 1)**1
-    h_specfem = h
-    create_circular_quad_mesh_simple(h_specfem)
-
-    with open("params.json", "r", encoding='utf-8') as f:
-        params = json.load(f)
-
-    with open("specfem/DATA/Par_file_template", "r") as pf:
-        template = pf.read()
-    n_steps = str(params["n_steps_specfem"])
-    par_file = template.format(
-       n_steps = n_steps,
-       t       = str(params["t_specfem"])
-    )
-    with open("specfem/DATA/Par_file", "w") as f:
-        f.write(par_file)
 
 
 def create_rect(h):
@@ -116,7 +93,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [5000]
+    h_arr = [50000]
 
     for h in h_arr:
         
@@ -124,17 +101,10 @@ def run_project():
         create_ricker()
 
         create_rect(h)
-        # run_rect(h)
+        run_rect(h)
         
-        # create_specfem(h)
-        # run_specfem(h)
-
         plot_data(h)
-        pass
-    h_arr_rect = [25,50,100,200]
-    h_arr_specfem = [200,300,400,500,600,1000]
-    # plot_err(h_arr_rect, h_arr_specfem,'A','vx')
-    # plot_time(h_arr)
+
 
 
 run_project()
