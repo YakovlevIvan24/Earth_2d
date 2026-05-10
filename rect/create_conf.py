@@ -10,7 +10,16 @@ def color_tf(condition):
 with open('../params.json', 'r', encoding='utf-8') as f:
     params = json.load(f)
 
+
+offset = 3396000
+depth_outer_core = 1681.144 *1e3
+R_outer_core = offset - depth_outer_core
+
+
+
 R = params['R']
+R = R_outer_core
+print(R)
 R_in = params['R_in']
 h_R = params['h_R']
 x0 = params['x0']
@@ -44,7 +53,7 @@ print(f'cfl = {CFL}')
 
 # -------------------- Создание цетральной сетки --------------------
 print("Квадрат")
-L = 2 * R_in
+L = 2*R_in
 lg = L  # длина
 w  = L  # ширина
 h_lg = int(h_R)  # шаг по длине
@@ -96,7 +105,7 @@ print(f"{color_tf(size_x % 2 == 1 and size_y % 2 == 1)}    Количество 
 file_data = 'megr90n000eb.img'
 
 data_shape = (2880,5760)
-offset = 3396000
+
 
 sector_deg = 0.25
 sector_rad = sector_deg / 180 * np.pi
@@ -112,6 +121,7 @@ olymp_idx2 = int(int(olymp_idx1 + 5760 / 2) % 5760) # от 180 до 360
 
 r = np.concatenate([data[:,olymp_idx1], data[::-1,olymp_idx2]])
 R = r.mean() - 5000
+R = R_outer_core
 pos_x, pos_y = 0, r.mean() - 30000 # 30000 - подгоночная величина чтобы уменьшить кинематическую ошибку
 
 Theta = np.linspace(0, 2*np.pi, len(r))
@@ -136,24 +146,24 @@ def Q2(t):
     return R_in * np.array([np.cos(theta), np.sin(theta)])
 
 # верхняя окружность, здесь учитывается топография
-def Q3(t):
-    if np.isscalar(t):
-        idx = np.argmin(np.abs(2*np.pi*t - Theta))
-    else:
-        idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
+# def Q3(t):
+#     if np.isscalar(t):
+#         idx = np.argmin(np.abs(2*np.pi*t - Theta))
+#     else:
+#         idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
 
 
-    theta_param = 2*np.pi * t 
-    r_outer = r[idx]
-    ans = r_outer * np.array([np.cos(theta_param), np.sin(theta_param)])
+#     theta_param = 2*np.pi * t 
+#     r_outer = r[idx]
+#     ans = r_outer * np.array([np.cos(theta_param), np.sin(theta_param)])
 
-    return ans
+#     return ans
 
 
 # использовать эту функцию если нужно без топографии
-# def Q3(t):
-#     theta = 2 * np.pi * t
-#     return R * np.array([np.cos(theta), np.sin(theta)])
+def Q3(t):
+    theta = 2 * np.pi * t
+    return R * np.array([np.cos(theta), np.sin(theta)])
 
 
 # боковые границы — радиальные линии (θ=0 и θ=2π)
@@ -185,9 +195,9 @@ for i in range(size_y):
         y_center.append(y)
         z_center.append(0)
 
-np.array(x_center).flatten().astype('f').tofile('grids/x_center.bin')
-np.array(y_center).flatten().astype('f').tofile('grids/y_center.bin')
-np.array(z_center).flatten().astype('f').tofile('grids/z_center.bin')
+np.array(x_center).flatten().astype('f').tofile('grids/x_center_outer_core.bin')
+np.array(y_center).flatten().astype('f').tofile('grids/y_center_outer_core.bin')
+np.array(z_center).flatten().astype('f').tofile('grids/z_center_outer_core.bin')
 
 
 
@@ -201,7 +211,7 @@ R_middle = (R + R_in) / 2
 x_n = 4*size_x + 1  # шаг по окружности
 y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
 z_n = 1
-
+print(y_n, x_n)
 
 for y in np.linspace(0, 1, y_n):           # вдоль радиуса
     for x in np.linspace(1, 0, x_n):       # вдоль окружности
@@ -213,9 +223,10 @@ for y in np.linspace(0, 1, y_n):           # вдоль радиуса
 
 
 print(f"size = {x_n}, {y_n}, {z_n}")
-np.array(ksi_arr).astype('f').tofile('grids/x_external.bin')
-np.array(eta_arr).astype('f').tofile('grids/y_external.bin')
-np.array(dzeta_arr).astype('f').tofile('grids/z_external.bin')
+print(max(ksi_arr))
+np.array(ksi_arr).astype('f').tofile('grids/x_outer_core.bin')
+np.array(eta_arr).astype('f').tofile('grids/y_outer_core.bin')
+np.array(dzeta_arr).astype('f').tofile('grids/z_outer_core.bin')
 
 
 
@@ -281,7 +292,7 @@ size_recievers_rad = (1,N_receivers_rad,1)
 # -------------------- Создание файлов с параметрами среды --------------------
 
 
-files_external = ['grids/x_external.bin', 'grids/y_external.bin', 'grids/z_external.bin']
+files_external = ['grids/x_outer_core.bin', 'grids/y_outer_core.bin', 'grids/z_outer_core.bin']
 
 size_external = (y_n, x_n)
 
@@ -289,13 +300,13 @@ size_external = (y_n, x_n)
 size_center = (size_y, size_x)
 files_center = ['grids/x_center.bin', 'grids/y_center.bin', 'grids/z_center.bin']
 
-rho = interpolate(files_external, 'rho',size_external, 'external')
-cz = interpolate(files_external, 'c1', size_external, 'external')
-cb = interpolate(files_external, 'c2', size_external, 'external')
+rho = interpolate(files_external, 'rho',size_external, 'outer_core')
+cz = interpolate(files_external, 'c1', size_external, 'outer_core')
+cb = interpolate(files_external, 'c2', size_external, 'outer_core')
 
-rho = interpolate(files_center, 'rho',size_center, 'center')
-cz = interpolate(files_center, 'c1', size_center, 'center')
-cb = interpolate(files_center, 'c2', size_center, 'center')
+rho = interpolate(files_center, 'rho',size_center, 'center_outer_core')
+cz = interpolate(files_center, 'c1', size_center, 'center_outer_core')
+cb = interpolate(files_center, 'c2', size_center, 'center_outer_core')
 
 
 

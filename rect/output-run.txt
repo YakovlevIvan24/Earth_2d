@@ -2,7 +2,7 @@ Grid grid_from information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	4761
+	Num nodes:	7921
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -13,7 +13,7 @@ Grid grid_to information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	11130
+	Num nodes:	11040
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -30,12 +30,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000793934	0.000793934	0.000793934	0.000793934
+Write result	1	0.00147891	0.00147891	0.00147891	0.00147891
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	11130
+	Num nodes:	11040
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -46,7 +46,7 @@ Grid grid_to information:
 	Grid name:	center
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	4761
+	Num nodes:	7921
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -63,12 +63,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00313306	0.00313306	0.00313306	0.00313306
+Write result	1	0.00491309	0.00491309	0.00491309	0.00491309
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	11130
+	Num nodes:	11040
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -96,12 +96,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	9.89437e-05	9.89437e-05	9.89437e-05	9.89437e-05
+Write result	1	0.000101089	0.000101089	0.000101089	0.000101089
 Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	11130
+	Num nodes:	11040
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -129,4 +129,4 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000113964	0.000113964	0.000113964	0.000113964
+Write result	1	0.000108004	0.000108004	0.000108004	0.000108004

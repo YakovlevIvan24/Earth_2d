@@ -89,8 +89,10 @@ def interpolate(files:List,val:str, size:tuple, name:str):
 
 
 
-    val_new[val_new < 1e-1] = 1e2
-
+    # val_new[val_new < 1e-1] = 1e2
+    val_new[-1] = 0
+    if val == 'c2':
+        val_new[:] = 0
     val_new.flatten().astype('f').tofile('grids/' + val + '_' + name + '.bin')
 
     # fig = plt.figure()
@@ -101,4 +103,9 @@ def interpolate(files:List,val:str, size:tuple, name:str):
 
     # plt.colorbar(c)
     # plt.show()
+# size_external = (19, 149)
 
+
+# files_external = ['grids/x_outer_core.bin', 'grids/y_outer_core.bin', 'grids/z_outer_core.bin']
+
+# rho = interpolate(files_external, 'c2',size_external, 'external')
