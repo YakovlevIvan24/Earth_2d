@@ -18,9 +18,10 @@ R_outer_core = offset - depth_outer_core
 
 
 R = params['R']
-R = R_outer_core
+# R = R_outer_core
 print(R)
 R_in = params['R_in']
+# R_in = R_outer_core
 h_R = params['h_R']
 x0 = params['x0']
 y0 = params['y0']
@@ -121,7 +122,7 @@ olymp_idx2 = int(int(olymp_idx1 + 5760 / 2) % 5760) # от 180 до 360
 
 r = np.concatenate([data[:,olymp_idx1], data[::-1,olymp_idx2]])
 R = r.mean() - 5000
-R = R_outer_core
+# R = R_outer_core
 pos_x, pos_y = 0, r.mean() - 30000 # 30000 - подгоночная величина чтобы уменьшить кинематическую ошибку
 
 Theta = np.linspace(0, 2*np.pi, len(r))
@@ -195,9 +196,9 @@ for i in range(size_y):
         y_center.append(y)
         z_center.append(0)
 
-np.array(x_center).flatten().astype('f').tofile('grids/x_center_outer_core.bin')
-np.array(y_center).flatten().astype('f').tofile('grids/y_center_outer_core.bin')
-np.array(z_center).flatten().astype('f').tofile('grids/z_center_outer_core.bin')
+np.array(x_center).flatten().astype('f').tofile('grids/x_center.bin')
+np.array(y_center).flatten().astype('f').tofile('grids/y_center.bin')
+np.array(z_center).flatten().astype('f').tofile('grids/z_center.bin')
 
 
 
@@ -207,26 +208,65 @@ ksi_arr = []
 eta_arr = []
 dzeta_arr = []
 
+ksi_arr1 = []
+eta_arr1 = []
+dzeta_arr1 = []
+y_n1, x_n1 = -float('inf'),-float('inf')
+z_n1 = 0
+
 R_middle = (R + R_in) / 2
 x_n = 4*size_x + 1  # шаг по окружности
-y_n = int((R - R_in) / h_R) + 1            # шаг по радиусу
+y_n = int((R - R_in) / h_R * R/R_outer_core) + 1            # шаг по радиусу
 z_n = 1
 print(y_n, x_n)
-
-for y in np.linspace(0, 1, y_n):           # вдоль радиуса
-    for x in np.linspace(1, 0, x_n):       # вдоль окружности
+x_n2 = -float('inf')
+y_n2 = -float('inf')
+z_n2 = 0
+boundary = False
+for q, y in enumerate(np.linspace(0, 1, y_n)):           # вдоль радиуса
+    for p, x in enumerate(np.linspace(1, 0, x_n)):       # вдоль окружности
         P = kuns(x, y)
 
-        ksi_arr.append(P[0])
-        eta_arr.append(P[1])
-        dzeta_arr.append(0.0)
+        r12 = np.sqrt(P[0]**2 + P[1]**2)
+        if r12 <= R_outer_core:
+            y_n1 = max(y_n1, q)
+            x_n1 = max(x_n1, p)
+            ksi_arr1.append(P[0])
+            eta_arr1.append(P[1])
+            dzeta_arr1.append(0.0)
 
+        else:
+            if boundary == False:
+                ksi_arr.extend(ksi_arr1[-x_n:])
+                eta_arr.extend(eta_arr1[-x_n:])
+                dzeta_arr.extend([0.0] * x_n)
+                boundary = True
 
-print(f"size = {x_n}, {y_n}, {z_n}")
+            y_n2 = max(y_n2, q)
+            x_n2 = max(x_n2, p)
+            ksi_arr.append(P[0])
+            eta_arr.append(P[1])
+            dzeta_arr.append(0.0)
+        
+
+x_n1 +=1
+y_n1 +=1
+z_n1 +=1
+
+x_n2 = x_n 
+y_n2 = y_n - y_n1 + 1
+z_n2 = 1
+print(f"size = {x_n2}, {y_n2}, {z_n2}")
+print(f"size1 = {x_n1}, {y_n1}, {z_n}")
 print(max(ksi_arr))
-np.array(ksi_arr).astype('f').tofile('grids/x_outer_core.bin')
-np.array(eta_arr).astype('f').tofile('grids/y_outer_core.bin')
-np.array(dzeta_arr).astype('f').tofile('grids/z_outer_core.bin')
+np.array(ksi_arr).astype('f').tofile('grids/x_external.bin')
+np.array(eta_arr).astype('f').tofile('grids/y_external.bin')
+np.array(dzeta_arr).astype('f').tofile('grids/z_external.bin')
+
+
+np.array(ksi_arr1).astype('f').tofile('grids/x_outer_core.bin')
+np.array(eta_arr1).astype('f').tofile('grids/y_outer_core.bin')
+np.array(dzeta_arr1).astype('f').tofile('grids/z_outer_core.bin')
 
 
 
@@ -292,21 +332,21 @@ size_recievers_rad = (1,N_receivers_rad,1)
 # -------------------- Создание файлов с параметрами среды --------------------
 
 
-files_external = ['grids/x_outer_core.bin', 'grids/y_outer_core.bin', 'grids/z_outer_core.bin']
+files_external = ['grids/x_external.bin', 'grids/y_external.bin', 'grids/z_external.bin']
 
-size_external = (y_n, x_n)
+size_external = (y_n2, x_n2)
 
 
 size_center = (size_y, size_x)
 files_center = ['grids/x_center.bin', 'grids/y_center.bin', 'grids/z_center.bin']
 
-rho = interpolate(files_external, 'rho',size_external, 'outer_core')
-cz = interpolate(files_external, 'c1', size_external, 'outer_core')
-cb = interpolate(files_external, 'c2', size_external, 'outer_core')
+rho = interpolate(files_external, 'rho',size_external, 'external')
+cz = interpolate(files_external, 'c1', size_external, 'external')
+cb = interpolate(files_external, 'c2', size_external, 'external')
 
-rho = interpolate(files_center, 'rho',size_center, 'center_outer_core')
-cz = interpolate(files_center, 'c1', size_center, 'center_outer_core')
-cb = interpolate(files_center, 'c2', size_center, 'center_outer_core')
+rho = interpolate(files_center, 'rho',size_center, 'center')
+cz = interpolate(files_center, 'c1', size_center, 'center')
+cb = interpolate(files_center, 'c2', size_center, 'center')
 
 
 
@@ -319,12 +359,13 @@ new_conf = template.format(
     dt                         = f"dt = {dt}",
     steps                      = f"steps = {steps}",
     center_size        = f"size = {size_x}, {size_y}, 1",
+    outer_core_size    = f"size = {x_n1}, {y_n1}, {z_n1}",
     center_origin      = f"origin = {origin_x}, {origin_y}",
     center_spacing     = f"{h_R}",
     center_compression = f"compression = {compression}",
     center_gauss_w     = f"gauss_w = {gauss_w}",
     source_coords       = f"coords = {pos_x}, {pos_y}, 0",
-    external_size      = f"size = {x_n}, {y_n}, {z_n}",
+    external_size      = f"size = {x_n2}, {y_n2}, {z_n2}",
     receivers_B_size= f"size = {size_recievers[0]}, {size_recievers[1]}, {size_recievers[2]}",
     save                       = f"save = {fr_save}",
     receivers_A_size  = f"size = {size_recievers_rad[0]}, {size_recievers_rad[1]}, {size_recievers_rad[2]}"

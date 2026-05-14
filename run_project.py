@@ -103,7 +103,7 @@ def run_project():
         create_rect(h)
         run_rect(h)
         
-        plot_data(h)
+        # plot_data(h)
 
 
 
