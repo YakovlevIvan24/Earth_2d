@@ -340,6 +340,9 @@ size_external = (y_n2, x_n2)
 size_center = (size_y, size_x)
 files_center = ['grids/x_center.bin', 'grids/y_center.bin', 'grids/z_center.bin']
 
+size_outer_core = (y_n1, x_n1)
+files_outer_core = ['grids/x_outer_core.bin', 'grids/y_outer_core.bin', 'grids/z_outer_core.bin']
+
 rho = interpolate(files_external, 'rho',size_external, 'external')
 cz = interpolate(files_external, 'c1', size_external, 'external')
 cb = interpolate(files_external, 'c2', size_external, 'external')
@@ -348,6 +351,9 @@ rho = interpolate(files_center, 'rho',size_center, 'center')
 cz = interpolate(files_center, 'c1', size_center, 'center')
 cb = interpolate(files_center, 'c2', size_center, 'center')
 
+rho = interpolate(files_outer_core, 'rho',size_outer_core, 'outer_core')
+cz = interpolate(files_outer_core, 'c1', size_outer_core, 'outer_core')
+cb = interpolate(files_outer_core, 'c2', size_outer_core, 'outer_core')
 
 
 # -------------------- Генерация конфигурационного файла --------------------
