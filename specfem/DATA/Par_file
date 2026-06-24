@@ -21,10 +21,10 @@ NPROC                           = 1              # number of processes
 
 # time step parameters
 # total number of time steps
-NSTEP                           = 2113
+NSTEP                           = 1762
 
 # duration of a time step (see section "How to choose the time step" of the manual for how to do this)
-DT                              = 0.005208333333333333
+DT                              = 0.006246450880181715
 
 # time stepping
 # 1 = Newmark (2nd order), 2 = LDDRK4-6 (4th-order 6-stage low storage Runge-Kutta), 3 = classical RK4 4th-order 4-stage Runge-Kutta
@@ -376,8 +376,8 @@ interfacesfile                  = interfaces.dat
 # geometry of the model (origin lower-left corner = 0,0) and mesh description
 xmin                            = -20000.d0           # abscissa of left side of the model
 xmax                            = 20000.d0        # abscissa of right side of the model
-nx                              = 80             # number of elements along X
-nz                              = 80             # number of elements along Z
+nx                              = 66             # number of elements along X
+nz                              = 66             # number of elements along Z
 # absorbing boundary parameters (see absorbing_conditions above)
 absorbbottom                    = .false.
 absorbright                     = .true.
@@ -387,7 +387,7 @@ absorbleft                      = .false.
 # define the different regions of the model in the (nx,nz) spectral-element mesh
 nbregions                       = 1              # then set below the different regions and model number for each region
 # format of each line: nxmin nxmax nzmin nzmax material_number
-1 80 1 80 1
+1 66 1 66 1
 
 #-----------------------------------------------------------
 #

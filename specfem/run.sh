@@ -10,7 +10,7 @@ h=$1
 
 
 SPECFEM_DIR=~/new_rect/earth/earth_2d_ring/specfem
-
+export OMP_NUM_THREADS=1
 cd $SPECFEM_DIR
 
 rm -rf ../data/$h/specfem

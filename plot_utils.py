@@ -66,7 +66,7 @@ def get_unique_filename(directory, filename):
 
 def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
 
-    rect_file = f'data/25/rect/rect_{recevier_set}_{v_component}.txt'
+    rect_file = f'data/{h}/rect/rect_{recevier_set}_{v_component}.txt'
     specfem_file = f'data/100/specfem/specfem_{recevier_set}1_{v_component}.txt'
     
     rho = 1500
@@ -96,11 +96,21 @@ def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
     err = (rect_scale * df_rect - scale * df_fortran).abs() # todo починить
     
 
+    plt.rcParams.update({
+        'font.size': 30,        # базовый размер
+        'axes.labelsize': 30,   # подписи осей
+        'xtick.labelsize': 30,  # деления по X
+        'ytick.labelsize': 30,  # деления по Y
+        'legend.fontsize': 30,  # легенда
+        'figure.titlesize': 30
+    })
+
     ids = defaultdict(int, {name: i+1 for (i, name) in enumerate(receivers)})
-    plt.figure(figsize=(15, 8))
+    plt.figure(figsize=(15, 8), dpi=300)
+    plt.tight_layout()
     plt.plot([], [], color='red', linewidth=1, label='rect')
     plt.plot([], [], color='blue', linewidth=1, label='specfem')
-    plt.plot([], [], color='green', linewidth=1, label='fortran')
+    plt.plot([], [], color='green', linewidth=1, label='analytical')
     # plt.plot([], [], color='black', linewidth=1, label='err')
     
     for i, name in enumerate(df_rect.columns[1:]):
@@ -114,7 +124,7 @@ def plot_seismogram(h,recevier_set, v_component, fortran_file=None):
     plt.xlabel('Time, s')
     plt.ylabel('Amplitude')
     plt.legend(loc='upper right')
-
+    plt.xlim(2,8)
     png_dir = 'png/'
     os.makedirs(png_dir, exist_ok=True)
     
@@ -199,6 +209,16 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     df_err = pd.DataFrame()
     base_rect_file = 'rect_time.txt'
     base_specfem_file = 'specfem_time.txt'
+
+    plt.rcParams.update({
+        'font.size': 30,        # базовый размер
+        'axes.labelsize': 30,   # подписи осей
+        'xtick.labelsize': 30,  # деления по X
+        'ytick.labelsize': 30,  # деления по Y
+        'legend.fontsize': 30,  # легенда
+        'figure.titlesize': 30
+    })
+
 
     rect_time = []
     specfem_time = []
@@ -313,7 +333,7 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
 
     
 
-    plt.figure(figsize=(8, 6), dpi=200)
+    plt.figure(dpi=300)
     
     current_yticks = list(plt.yticks()[0])
     new_yticks = sorted(set(current_yticks + list(df_err_specfem['specfem_err'].values)))
@@ -330,6 +350,7 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     # plt.title(f'Зависимость ошибки от шага сетки \n {receiver_set}_{v_component}')
     plt.legend()
     plt.grid(True)
+    plt.tight_layout()     # добавить
     plt.savefig('png/err.png')
     
 
@@ -349,6 +370,7 @@ def plot_err(h_arr_rect:List,h_arr_specfem:List,receiver_set, v_component, fortr
     # plt.yscale('log')
     plt.legend()
     plt.grid(True)
+    plt.tight_layout()     # добавить
     plt.savefig('png/err(t).png')
     plt.close()
 
@@ -361,6 +383,15 @@ def plot_time(h_arr_rect:List, h_arr_specfem:List):
 
     specfem_time = []
     rect_time = []
+
+    plt.rcParams.update({
+        'font.size': 30,        # базовый размер
+        'axes.labelsize': 30,   # подписи осей
+        'xtick.labelsize': 30,  # деления по X
+        'ytick.labelsize': 30,  # деления по Y
+        'legend.fontsize': 30,  # легенда
+        'figure.titlesize': 30
+    })
 
     for h in h_arr_rect:
 
@@ -379,6 +410,7 @@ def plot_time(h_arr_rect:List, h_arr_specfem:List):
         df_specfem = read_time_file(base_dir + base_specfem_file)
         specfem_time.append(df_specfem.loc[df_specfem['metric'] == 'real', 'total_seconds'].values[0])
 
+    plt.figure(dpi=300)
     plt.plot(h_arr_rect,rect_time, 'b', label='rect')
     plt.plot(h_arr_specfem,specfem_time,'r', label='specfem')
     plt.legend()
@@ -387,6 +419,7 @@ def plot_time(h_arr_rect:List, h_arr_specfem:List):
     plt.yscale('log')
     plt.xlabel('h, m')
     plt.ylabel('real time, s')
+    plt.tight_layout()     # добавить
     # plt.title('График зависимости времени расчета от шага сетки')
     plt.savefig('png/time.png')
     
