@@ -30,7 +30,7 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000443935	0.000443935	0.000443935	0.000443935
+Write result	1	0.000454187	0.000454187	0.000454187	0.000454187
 Grid grid_from information:
 	Grid name:	outer_core
 	Grid type:	RectGrid
@@ -63,4 +63,4 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00139308	0.00139308	0.00139308	0.00139308
+Write result	1	0.00134587	0.00134587	0.00134587	0.00134587

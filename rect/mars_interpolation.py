@@ -89,10 +89,10 @@ def interpolate(files:List,val:str, size:tuple, name:str):
 
 
 
-    # val_new[val_new < 1e-1] = 1e2
-    val_new[-1] = 0
-    if val == 'c2':
-        val_new[:] = 0
+    val_new[val_new < 1e-1] = 1e2
+    # val_new[-1] = 0
+    # if val == 'c2':
+    #     val_new[:] = 0
     val_new.flatten().astype('f').tofile('grids/' + val + '_' + name + '.bin')
 
     # fig = plt.figure()

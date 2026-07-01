@@ -6,7 +6,7 @@
     "y0": 0,
     "R_receivers": 8,
     "gauss_w": 3,
-    "T": 3000,
+    "T": 30000,
     "cfl": 0.5,
     "t_rect": 1.25,
     "t_specfem": 0.078125,
@@ -14,6 +14,6 @@
     "c_s": 2000,
     "f0": 0.96,
     "delay": 2,
-    "n_steps_rect": 2401,
-    "n_steps_specfem": 38401
+    "n_steps_rect": 24001,
+    "n_steps_specfem": 384001
 }
