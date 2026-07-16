@@ -72,6 +72,7 @@ def interpolate(files:List,val:str, size:tuple, name:str):
     # assert np.any(np.isnan(val_new))
 
     if np.any(np.isnan(val_new)):
+        print('WARNING')
         rho_flat = val_new.ravel()
 
         for nan_idx in np.where(np.isnan(rho_flat))[0]:

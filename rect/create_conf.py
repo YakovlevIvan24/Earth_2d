@@ -147,24 +147,24 @@ def Q2(t):
     return R_in * np.array([np.cos(theta), np.sin(theta)])
 
 # верхняя окружность, здесь учитывается топография
-# def Q3(t):
-#     if np.isscalar(t):
-#         idx = np.argmin(np.abs(2*np.pi*t - Theta))
-#     else:
-#         idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
+def Q3(t):
+    if np.isscalar(t):
+        idx = np.argmin(np.abs(2*np.pi*t - Theta))
+    else:
+        idx = np.array([np.argmin(np.abs(2*np.pi*v - Theta)) for v in t])
 
 
-#     theta_param = 2*np.pi * t 
-#     r_outer = r[idx]
-#     ans = r_outer * np.array([np.cos(theta_param), np.sin(theta_param)])
+    theta_param = 2*np.pi * t 
+    r_outer = r[idx]
+    ans = r_outer * np.array([np.cos(theta_param), np.sin(theta_param)])
 
-#     return ans
+    return ans
 
 
 # использовать эту функцию если нужно без топографии
-def Q3(t):
-    theta = 2 * np.pi * t
-    return R * np.array([np.cos(theta), np.sin(theta)])
+# def Q3(t):
+#     theta = 2 * np.pi * t
+#     return R * np.array([np.cos(theta), np.sin(theta)])
 
 
 # боковые границы — радиальные линии (θ=0 и θ=2π)
@@ -229,8 +229,7 @@ for q, y in enumerate(np.linspace(0, 1, y_n)):           # вдоль радиу
 
         r12 = np.sqrt(P[0]**2 + P[1]**2)
         if r12 <= R_outer_core:
-            y_n1 = max(y_n1, q)
-            x_n1 = max(x_n1, p)
+            y_n1 = q
             ksi_arr1.append(P[0])
             eta_arr1.append(P[1])
             dzeta_arr1.append(0.0)
@@ -242,16 +241,14 @@ for q, y in enumerate(np.linspace(0, 1, y_n)):           # вдоль радиу
                 dzeta_arr.extend([0.0] * x_n)
                 boundary = True
 
-            y_n2 = max(y_n2, q)
-            x_n2 = max(x_n2, p)
             ksi_arr.append(P[0])
             eta_arr.append(P[1])
             dzeta_arr.append(0.0)
         
 
-x_n1 +=1
+x_n1 = x_n
 y_n1 +=1
-z_n1 +=1
+z_n1 = 1
 
 x_n2 = x_n 
 y_n2 = y_n - y_n1 + 1

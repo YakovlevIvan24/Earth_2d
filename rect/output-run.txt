@@ -13,7 +13,7 @@ Grid grid_to information:
 	Grid name:	outer_core
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	6120
+	Num nodes:	3519
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -30,12 +30,12 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000454187	0.000454187	0.000454187	0.000454187
+Write result	1	5.19753e-05	5.19753e-05	5.19753e-05	5.19753e-05
 Grid grid_from information:
 	Grid name:	outer_core
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	6120
+	Num nodes:	3519
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -63,4 +63,4 @@ Grid grid_to information:
 |       as automatically chosen one is quite probably not the best option         |
 +---------------------------------------------------------------------------------+
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.00134587	0.00134587	0.00134587	0.00134587
+Write result	1	0.00138903	0.00138903	0.00138903	0.00138903

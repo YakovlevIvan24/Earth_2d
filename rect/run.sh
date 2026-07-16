@@ -6,7 +6,7 @@ RECT_DIR=~/new_rect/earth/earth_2d_ring/rect
 
 cd $RECT_DIR
 
-python create_conf.py
+python create_conf_copy.py
 
 
 
