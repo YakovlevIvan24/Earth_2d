@@ -27,5 +27,6 @@ interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cf
 
 interpolation=barycentric ~/new_rect/rect/build/interpolation ./interpolation_cfg/from_external_to_receivers_A.cfg | tee -a output-run.txt
 
+~/new_rect/rect/build/contact_finder core_contact.cfg
 
 { time ~/new_rect/rect/build/rect ./earth.conf; } 2> ../data/topo/$h/rect_time.txt

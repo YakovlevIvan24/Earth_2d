@@ -233,8 +233,8 @@ def create_ring(outer: Callable[[np.ndarray], np.ndarray] | float,  inner:np.nda
         new_outer, x_out,y_out, _ = create_layer(outer_r, ntheta)
 
         x_in, y_in, _ = create_ring(new_outer, inner, ntheta)
-        x = np.vstack((x_out, x_in))
-        y = np.vstack((y_out, y_in))
+        x = np.vstack((x_out, x_in[1:])) #  slice removes duplicated layer 
+        y = np.vstack((y_out, y_in[1:]))
         z = np.zeros_like(x)
 
 
@@ -258,6 +258,13 @@ def create_ring(outer: Callable[[np.ndarray], np.ndarray] | float,  inner:np.nda
    
 
     return x, y, z
+
+def orient_for_rect(x: np.ndarray, y: np.ndarray, z: np.ndarray):
+    return (
+        np.flip(x, axis=(0, 1)),
+        np.flip(y, axis=(0, 1)),
+        np.flip(z, axis=(0, 1)),
+    )
         
 # -------------------- Внешняя сетка --------------------
 
@@ -273,15 +280,12 @@ ntheta = x_n
 
 #------------------- Mantle ---------------------------
 x_mantle,y_mantle,z_mantle = create_ring(Q3, R_outer_core, ntheta)
-
-x_mantle = np.flip(x_mantle, axis=1)
-y_mantle = np.flip(y_mantle, axis=1)
+x_mantle, y_mantle, z_mantle = orient_for_rect(
+    x_mantle, y_mantle, z_mantle
+)
 
 print(f'{x_mantle.shape = }')
 
-x_mantle_flipped = x_mantle.flatten()
-y_mantle_flipped = y_mantle.flatten()
-z_mantle_flipped = np.full_like(x_mantle_flipped, 0)
 
 np.array(x_mantle).astype('f').tofile('grids/x_external.bin')
 np.array(y_mantle).astype('f').tofile('grids/y_external.bin')
@@ -301,15 +305,11 @@ cb = interpolate(files_external, 'c2', size_external, 'external')
 
 #------------------- Outer core ---------------------------
 x_outer_core,y_outer_core,z_outer_core = create_ring(R_outer_core, R_in, ntheta)
-
-x_outer_core = np.flip(x_outer_core, axis=1)
-y_outer_core = np.flip(y_outer_core, axis=1)
+x_outer_core, y_outer_core, z_outer_core = orient_for_rect(
+    x_outer_core, y_outer_core, z_outer_core
+)
 
 print(f'{x_outer_core.shape = }')
-
-x_outer_core_flipped = x_outer_core.flatten()
-y_outer_core_flipped = y_outer_core.flatten()
-z_outer_core_flipped = np.full_like(x_outer_core_flipped, 0)
 
 
 
@@ -411,4 +411,3 @@ file_input_post_interpolation += f"backward_center_external.txt 0 external_to_ce
 
 with open(filename_input_post_interpolation, "w") as f:
     f.write(file_input_post_interpolation)
-

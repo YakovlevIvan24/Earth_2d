@@ -379,6 +379,21 @@ with open("earth.conf", 'w') as f:
 
 
 
+template = ""
+with open("core_contact_template.cfg") as f:
+    template = f.read()
+
+new_conf = template.format(
+    outer_core_size    = f"size = {x_n1}, {y_n1}, 1",
+    external_size      = f"size = {x_n2}, {y_n2}, 1",
+)
+
+with open("core_contact.cfg", 'w') as f:
+    f.write(new_conf)
+
+
+
+
 # -------------------- Для постинтерполяции --------------------
 filename_input_post_interpolation = "input-post_interpolation.txt"
 file_input_post_interpolation  = "filename ghost direction size_x size_y size_z\n"  # генерация входного файла для постынтерполяции
