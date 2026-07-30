@@ -1,12 +1,12 @@
 {
     "R": 3396000,
-    "R_in": 1500000.0,
-    "h_R": 10000,
+    "R_in": 800000.0,
+    "h_R": 20000,
     "x0": 0,
     "y0": 0,
     "R_receivers": 8,
     "gauss_w": 3,
-    "T": 3000,
+    "T": 2000,
     "cfl": 0.5,
     "t_rect": 0.25,
     "t_specfem": 0.015625,
@@ -14,6 +14,6 @@
     "c_s": 2000,
     "f0": 0.96,
     "delay": 2,
-    "n_steps_rect": 12001,
-    "n_steps_specfem": 192001
+    "n_steps_rect": 8001,
+    "n_steps_specfem": 128001
 }

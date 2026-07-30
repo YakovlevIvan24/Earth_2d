@@ -93,7 +93,7 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [50000]
+    h_arr = [30000]
 
     for h in h_arr:
         
@@ -103,7 +103,11 @@ def run_project():
         create_rect(h)
         run_rect(h)
         
-        # plot_data(h)
+        plot_data(h)
+
+
+    # plot_err([50000,40000,30000,25000, 20000, 10000])
+    # plot_time([50000,40000,30000,25000, 20000, 10000])
 
 
 

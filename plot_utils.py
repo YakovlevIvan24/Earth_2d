@@ -11,13 +11,15 @@ import json
 
 
 
-def proccess_rect(h, component = 'vx'):
+def proccess_rect(h, component = 'vx', name=''):
 
-    out_file_name = f"data/topo/{h}/rect/A_{component}.txt"
-    in_file_name = f"data/topo/{h}/rect/gnuplot/A_{component}*.txt"
+    in_file_name = f"data/topo/{h}/rect/gnuplot/{name}_{component}*.txt"
     
     data = []
-    with open("params.json") as f:
+    params_file = f'data/{h}/params.json'
+    if not os.path.exists(params_file):
+        params_file = 'params.json'
+    with open(params_file) as f:
         params = json.load(f)
 
     dt = params["t_rect"]
@@ -39,10 +41,10 @@ def proccess_rect(h, component = 'vx'):
     columns_names = ['#T']
     dir = pathlib.Path(in_file_name).parent.parent
     if receiver.startswith('A'):
-        file_to_write = str(dir) + f'/rect_A_{component}.txt'
+        file_to_write = str(dir) + f'/rect_{name}_{component}.txt'
         columns_names += [f'A{i}' for i in reversed(range(1,columns_len))]
     else:
-        file_to_write = str(dir) + f'/rect_B_{component}.txt'
+        file_to_write = str(dir) + f'/rect_{name}_{component}.txt'
         columns_names += [f'B{i}' for i in reversed(range(1,columns_len))]
 
     df_read.columns = columns_names
@@ -67,41 +69,45 @@ def get_unique_filename(directory, filename):
 def plot_seismogram(h,recevier_set, v_component):
 
     rect_file = f'data/topo/{h}/rect/rect_{recevier_set}_{v_component}.txt'
-    topo_file = f'rect/rect_topo_A_vx.txt'
-    
-
+    rect_no_patch_file = f'data/topo/{h}/rect/rect_{recevier_set}_no_patch_{v_component}.txt'
+    rect_no_tr_file = f'data/topo/{h}/rect/rect_{recevier_set}_no_tr_{v_component}.txt'
     df_rect = pd.read_csv(rect_file, sep="\s+")
     receivers = sorted(df_rect.columns[1:], key=lambda x: int(x[1:]))
-
-    df_topo = pd.read_csv(topo_file, sep='\s+')
-    
+    df_no_patch = pd.read_csv(rect_no_patch_file, sep='\s+')
+    df_no_tr = pd.read_csv(rect_no_tr_file, sep='\s+')
 
     ids = defaultdict(int, {name: i+1 for (i, name) in enumerate(receivers)})
-    plt.figure(figsize=(15, 8))
-    plt.plot([], [], color='red', linewidth=1, label='flat')
-    plt.plot([], [], color='blue', linewidth=1, label='topo')
-    receivers.remove('A10')
-    scale = 1e10
-    for i, name in enumerate(receivers):
-        plt.plot(df_rect.iloc[:,0].to_numpy(), scale * df_rect[name].to_numpy() + ids[name], linewidth=1.5, color='red')
-        plt.plot(df_topo.iloc[:,0].to_numpy(), scale * df_topo[name].to_numpy() + ids[name], linewidth=1, color='blue')
-        
+    amplitudes = np.concatenate([
+        frame[receivers].to_numpy().ravel()
+        for frame in (df_rect, df_no_patch, df_no_tr)
+    ])
+    amplitude = np.quantile(np.abs(amplitudes), 0.995)
+    scale = 0.4 / amplitude if amplitude > 0 else 1.0
 
-    plt.xlabel('Time, s')
-    plt.ylabel('Receiver id')
-    plt.legend(loc='upper right')
-    plt.yticks(list(range(len(receivers) + 1)))
-    # plt.xlim([0,1000])
+    fig, ax = plt.subplots(figsize=(15, 8))
+    styles = ((df_rect, 'red', 1.5, 'patch'),
+              (df_no_patch, 'blue', 1.0, 'no patch'),
+              (df_no_tr, 'green', 1.0, 'no time ref'))
+    for frame, color, width, label in styles:
+        ax.plot([], [], color=color, linewidth=width, label=label)
+        time = frame['#T'].to_numpy()
+        for name in receivers:
+            ax.plot(time, scale * frame[name].to_numpy() + ids[name],
+                    linewidth=width, color=color)
+
+    ax.set_xlabel('Time, s')
+    ax.set_ylabel('Receiver id')
+    ax.legend(loc='upper right')
+    ax.grid(True, alpha=0.3)
+    ax.set_yticks(list(ids.values()), receivers)
     png_dir = 'png/topo/'
-    os.makedirs(png_dir, exist_ok=True)
-    
     unique_filename = get_unique_filename(png_dir, f'{h}/' + recevier_set + '_' + v_component + '.png')
     full_path = os.path.join(png_dir, unique_filename)
-    
-    plt.savefig(full_path)
+    os.makedirs(os.path.dirname(full_path), exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(full_path)
     print(f"Image saved to: {full_path}")
-    
-    plt.close()
+    plt.close(fig)
 
 
 
@@ -133,16 +139,97 @@ def interpolate(time:pd.Series, df_ref:pd.DataFrame):
     return result
 
 
+def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
+             receiver=None, reference_h=5000):
+    """Plot all topo rect variants using the fine rect solution as reference."""
+    reference_file = (
+        f'data/topo/{reference_h}/rect/rect_{receiver_set}_{v_component}.txt'
+    )
+    reference = pd.read_csv(reference_file, sep=r'\s+')
+    available = list(reference.columns[1:])
+    receiver = receiver or available[0]
+    if receiver not in available:
+        raise ValueError(f'{receiver} is not in {reference_file}; available: {available}')
+    reference_time = reference['#T'].to_numpy()
+    reference_values = reference[receiver].to_numpy()
+
+    variants = {
+        'rect': ('', 'bo-'),
+        'rect_no_patch': ('_no_patch', 's-'),
+        'rect_no_tr': ('_no_tr', '^-'),
+    }
+    errors = {name: [] for name in variants}
+    for h in h_arr_rect:
+        for name, (suffix, _) in variants.items():
+            filename = (
+                f'data/topo/{h}/rect/rect_{receiver_set}{suffix}_{v_component}.txt'
+            )
+            data = pd.read_csv(filename, sep=r'\s+', usecols=['#T', receiver])
+            time = data['#T'].to_numpy()
+            values = data[receiver].to_numpy()
+            inside = (time >= reference_time[0]) & (time <= reference_time[-1])
+            time = time[inside]
+            values = values[inside]
+            expected = np.interp(time, reference_time, reference_values)
+            dt = np.mean(np.diff(time))
+            errors[name].append(np.sqrt(dt) * np.linalg.norm(values - expected))
+
+    os.makedirs('png/topo', exist_ok=True)
+    fig, ax = plt.subplots()
+    for name, (_, style) in variants.items():
+        ax.plot(h_arr_rect, errors[name], style, label=name, linewidth=2)
+    ax.ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
+    ax.set(xlabel='h, m', ylabel='L2 norm')
+    ax.legend()
+    ax.grid(True)
+    fig.tight_layout()
+    fig.savefig('png/topo/err.png')
+    plt.close(fig)
+    return errors
+
+
+def plot_time(h_arr_rect: List):
+    """Plot measured execution time for all three topo rect variants."""
+    variants = {
+        'rect': ('rect_time.txt', 'bo-'),
+        'rect_no_patch': ('rect_no_patch_time.txt', 's-'),
+        'rect_no_tr': ('rect_no_tr_time.txt', '^-'),
+    }
+    times = {name: [] for name in variants}
+    for h in h_arr_rect:
+        for name, (time_file, _) in variants.items():
+            with open(f'data/topo/{h}/{time_file}') as f:
+                match = re.search(r'real\s+(?:(\d+)m)?([\d.]+)s', f.read())
+            if not match:
+                raise ValueError(f'cannot parse {name} runtime for h={h}')
+            times[name].append(
+                60 * int(match.group(1) or 0) + float(match.group(2))
+            )
+
+    os.makedirs('png/topo', exist_ok=True)
+    fig, ax = plt.subplots()
+    for name, (_, style) in variants.items():
+        ax.plot(h_arr_rect, times[name], style, label=name, linewidth=2)
+    ax.set(xlabel='h, m', ylabel='real time, s', yscale='log')
+    ax.legend()
+    ax.grid(True)
+    fig.tight_layout()
+    fig.savefig('png/topo/time.png')
+    plt.close(fig)
+    return times
+
+
 def plot_data(h):
 
     base_dir = f'data/topo/{h}/'
     # rect_A_receivers = sorted(glob.glob(base_dir + 'rect/A_vx.txt'))
 
     # Собрать данные с ресиверов
-    proccess_rect(h, 'vx')
+    proccess_rect(h, 'vx', 'A')
+    proccess_rect(h, 'vx', 'A_no_patch')
+    proccess_rect(h, 'vx', 'A_no_tr')
     # proccess_rect(file, 'vy')
 
-    #todo
     rect_A_receivers_vx = glob.glob(base_dir + 'rect/A_vx.txt')
     rect_A_receivers_vz = glob.glob(base_dir + 'rect/A_vz.txt')
     rect_B_receivers_vx = glob.glob(base_dir + 'rect/B_vx.txt')
