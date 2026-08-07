@@ -35,8 +35,8 @@ interpolation=curve2curve ~/new_rect/rect/build/interpolation ./interpolation_cf
 
 ~/new_rect/rect/build/contact_finder core_contact.cfg
 
-# { time ~/new_rect/rect/build/rect ./earth_no_patch.conf; } 2> ../data/topo/$h/rect_no_patch_time.txt
+{ time ~/new_rect/rect/build/rect ./earth_no_patch.conf; } 2> ../data/topo/$h/rect_no_patch_time.txt
 
-# { time ~/new_rect/rect/build/rect ./earth_no_tr.conf; } 2> ../data/topo/$h/rect_no_tr_time.txt
+{ time ~/new_rect/rect/build/rect ./earth_no_tr.conf; } 2> ../data/topo/$h/rect_no_tr_time.txt
 
 { time ~/new_rect/rect/build/rect ./earth.conf; } 2> ../data/topo/$h/rect_time.txt

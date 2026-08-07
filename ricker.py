@@ -16,8 +16,8 @@ def create_ricker():
     delay = params['delay']
 
     # Generate N+1 points to include both t=0 and t=T
-    t_rect = np.linspace(0, t_max, N_rect + 1, endpoint=True)
-    t_specfem = np.linspace(0, t_max, N_specfem + 1, endpoint=True)
+    t_rect = np.linspace(0, t_max, N_rect, endpoint=True)
+    t_specfem = np.linspace(0, t_max, N_specfem, endpoint=True)
 
     ricker_specfem = (1 - 2*(np.pi*f0*(t_specfem - delay))**2) * np.exp(-(np.pi*f0*(t_specfem - delay))**2)
     ricker_rect = (1 - 2*(np.pi*f0*(t_rect - delay))**2) * np.exp(-(np.pi*f0*(t_rect - delay))**2)

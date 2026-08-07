@@ -16,7 +16,7 @@ def proccess_rect(h, component = 'vx', name=''):
     in_file_name = f"data/topo/{h}/rect/gnuplot/{name}_{component}*.txt"
     
     data = []
-    params_file = f'data/{h}/params.json'
+    params_file = f'data/topo/{h}/params.json'
     if not os.path.exists(params_file):
         params_file = 'params.json'
     with open(params_file) as f:
@@ -140,8 +140,16 @@ def interpolate(time:pd.Series, df_ref:pd.DataFrame):
 
 
 def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
-             receiver=None, reference_h=5000):
+             receiver=None, reference_h=1000):
     """Plot all topo rect variants using the fine rect solution as reference."""
+
+    def magic(h):
+        rho = 1500
+        c = 3000
+        return c**2 * rho / h**2 * np.pi  * 1e6
+         
+
+
     reference_file = (
         f'data/topo/{reference_h}/rect/rect_{receiver_set}_{v_component}.txt'
     )
@@ -152,6 +160,8 @@ def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
         raise ValueError(f'{receiver} is not in {reference_file}; available: {available}')
     reference_time = reference['#T'].to_numpy()
     reference_values = reference[receiver].to_numpy()
+    reference_values = reference_values * magic(reference_h)
+
 
     variants = {
         'rect': ('', 'bo-'),
@@ -164,9 +174,10 @@ def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
             filename = (
                 f'data/topo/{h}/rect/rect_{receiver_set}{suffix}_{v_component}.txt'
             )
-            data = pd.read_csv(filename, sep=r'\s+', usecols=['#T', receiver])
+
+            data = pd.read_csv(filename, sep=r'\s+', usecols=['#T', receiver]) 
             time = data['#T'].to_numpy()
-            values = data[receiver].to_numpy()
+            values = data[receiver].to_numpy() * magic(h)
             inside = (time >= reference_time[0]) & (time <= reference_time[-1])
             time = time[inside]
             values = values[inside]

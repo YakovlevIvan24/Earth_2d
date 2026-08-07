@@ -84,8 +84,7 @@ def set_params(h):
     with open('params.json', 'w') as f:
         json.dump(params, f, indent=4)
 
-    shutil.copy('params.json', f'data/{h}')
-    
+        
 
 
 
@@ -93,21 +92,25 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = [30000]
+    h_arr = []
 
     for h in h_arr:
-        
+        break
+        create_rect(h)
         set_params(h)
         create_ricker()
 
-        create_rect(h)
+
         run_rect(h)
-        
+         
+        run_dir = f'data/topo/{h}'
+        os.makedirs(run_dir, exist_ok=True)
+        shutil.copy('params.json', f'{run_dir}/params.json')
         plot_data(h)
 
 
-    # plot_err([50000,40000,30000,25000, 20000, 10000])
-    # plot_time([50000,40000,30000,25000, 20000, 10000])
+    plot_err([50000,40000,30000,20000, 10000,5000,3000])
+    plot_time([40000,30000, 20000, 10000,5000,3000])
 
 
 
