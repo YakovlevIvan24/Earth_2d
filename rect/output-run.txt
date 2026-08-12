@@ -1,32 +1,8 @@
 Grid grid_from information:
-	Grid name:	outer_core
-	Grid type:	RectGrid
-	Node type:	EmptyNode
-	Num nodes:	3519
-	Grid dimension:	2
-	Is GPU:	0
-	Is MPI:	0
-	Save coords:	1
-	Save material:	0
-	Material:
-Grid grid_to information:
-	Grid name:	center
-	Grid type:	RectGrid
-	Node type:	EmptyNode
-	Num nodes:	1681
-	Grid dimension:	2
-	Is GPU:	0
-	Is MPI:	0
-	Save coords:	1
-	Save material:	0
-	Material:
-Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000775099	0.000775099	0.000775099	0.000775099
-Grid grid_from information:
 	Grid name:	external
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	5814
+	Num nodes:	113050
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -34,10 +10,10 @@ Grid grid_from information:
 	Save material:	0
 	Material:
 Grid grid_to information:
-	Grid name:	receivers_A
+	Grid name:	patch
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	8
+	Num nodes:	176225
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -45,12 +21,36 @@ Grid grid_to information:
 	Save material:	0
 	Material:
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	9.10759e-05	9.10759e-05	9.10759e-05	9.10759e-05
+Write result	1	0.21004	0.21004	0.21004	0.21004
 Grid grid_from information:
 	Grid name:	patch
 	Grid type:	RectGrid
 	Node type:	EmptyNode
-	Num nodes:	7525
+	Num nodes:	176225
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	113050
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.02513	0.02513	0.02513	0.02513
+Grid grid_from information:
+	Grid name:	external
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	113050
 	Grid dimension:	2
 	Is GPU:	0
 	Is MPI:	0
@@ -69,4 +69,28 @@ Grid grid_to information:
 	Save material:	0
 	Material:
 Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
-Write result	1	0.000126839	0.000126839	0.000126839	0.000126839
+Write result	1	8.4877e-05	8.4877e-05	8.4877e-05	8.4877e-05
+Grid grid_from information:
+	Grid name:	patch
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	176225
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	receivers_A
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	8
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.000125885	0.000125885	0.000125885	0.000125885

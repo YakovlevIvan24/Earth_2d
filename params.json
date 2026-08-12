@@ -1,19 +1,21 @@
 {
     "R": 3396000,
     "R_in": 800000.0,
-    "h_R": 50000,
+    "h_R": 10000,
     "x0": 0,
     "y0": 0,
     "R_receivers": 8,
     "gauss_w": 3,
-    "T": 1000,
+    "T": 1100,
     "cfl": 0.25,
-    "t_rect": 4.166666666666667,
-    "t_specfem": 0.2604166666666667,
+    "t_rect": 0.8327024981074943,
+    "t_rect_hierarchy": 0.41635124905374715,
+    "t_specfem": 0.05208086738317314,
     "c_p": 3000.0,
-    "c_s": 2000,
+    "c_s": 1200,
     "f0": 0.05,
     "delay": 2,
-    "n_steps_rect": 241,
-    "n_steps_specfem": 3841
+    "n_steps_rect": 1322,
+    "n_steps_rect_hierarchy": 2643,
+    "n_steps_specfem": 21122
 }

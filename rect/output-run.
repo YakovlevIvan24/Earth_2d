@@ -1,0 +1,504 @@
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	8435
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	3969
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00142193	0.00142193	0.00142193	0.00142193
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	8435
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	3969
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00160718	0.00160718	0.00160718	0.00160718
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	4995
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	2401
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00118113	0.00118113	0.00118113	0.00118113
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	3519
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	1681
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.000785828	0.000785828	0.000785828	0.000785828
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	17250
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	7921
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00250101	0.00250101	0.00250101	0.00250101
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	17250
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	7921
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00271797	0.00271797	0.00271797	0.00271797
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	5904575
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	2588881
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.660448	0.660448	0.660448	0.660448
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	5904575
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	2588881
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.671713	0.671713	0.671713	0.671713
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	667749
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	294849
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.0749638	0.0749638	0.0749638	0.0749638
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	244035
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	108241
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.0261819	0.0261819	0.0261819	0.0261819
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	63840
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	28561
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00754714	0.00754714	0.00754714	0.00754714
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	17250
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	7921
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00251913	0.00251913	0.00251913	0.00251913
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	667749
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	294849
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.069206	0.069206	0.069206	0.069206
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	378625
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	167281
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.040725	0.040725	0.040725	0.040725
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	244035
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	108241
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.0275061	0.0275061	0.0275061	0.0275061
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	170973
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	75625
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.018038	0.018038	0.018038	0.018038
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	63840
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	28561
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00756311	0.00756311	0.00756311	0.00756311
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	17250
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	7921
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00268888	0.00268888	0.00268888	0.00268888
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	8435
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	3969
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.00144506	0.00144506	0.00144506	0.00144506
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	4995
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	2401
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.000955105	0.000955105	0.000955105	0.000955105
+Grid grid_from information:
+	Grid name:	outer_core
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	5904575
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Grid grid_to information:
+	Grid name:	center
+	Grid type:	RectGrid
+	Node type:	EmptyNode
+	Num nodes:	2588881
+	Grid dimension:	2
+	Is GPU:	0
+	Is MPI:	0
+	Save coords:	1
+	Save material:	0
+	Material:
+Name		Trials	Time, s		Avg time, s	Min time, s	Max time, s
+Write result	1	0.647584	0.647584	0.647584	0.647584

@@ -1,0 +1,20 @@
+{
+  "domain_width": 100000.0,
+  "domain_height": 100000.0,
+  "spacing": 2000,
+  "patch_width": 40000.0,
+  "patch_height": 40000.0,
+  "refinement": 2,
+  "cfl": 0.25,
+  "T": 40.0,
+  "c_p": 3000.0,
+  "c_s": 2000.0,
+  "rho": 1500.0,
+  "source_x": 15000.0,
+  "source_y": 50000.0,
+  "receiver_count": 5,
+  "save": 10,
+  "vtk_save": 20,
+  "dt_coarse": 0.16666666666666666,
+  "dt_fine": 0.08333333333333333
+}

@@ -74,9 +74,17 @@ def set_params(h):
     t_rect = cfl / c * h
     n_steps_rect = math.ceil(T / t_rect)
     t_rect = T / n_steps_rect
+
+    t_rect_hierarchy = t_rect / 2
+    n_steps_rect_hierarchy = math.ceil(T / t_rect_hierarchy)
+
     
     params['t_rect'] = t_rect
     params['n_steps_rect'] = n_steps_rect + 1
+
+    params['t_rect_hierarchy'] = t_rect_hierarchy
+    params['n_steps_rect_hierarchy'] = n_steps_rect_hierarchy + 1
+
 
     params['t_specfem'] = t_specfem
     params['n_steps_specfem'] = n_steps_specfem + 1
@@ -92,10 +100,10 @@ def set_params(h):
 
 def run_project():
 
-    h_arr = []
+    h_arr = [10000]
 
     for h in h_arr:
-        break
+
         create_rect(h)
         set_params(h)
         create_ricker()
@@ -103,14 +111,14 @@ def run_project():
 
         run_rect(h)
          
-        run_dir = f'data/topo/{h}'
-        os.makedirs(run_dir, exist_ok=True)
-        shutil.copy('params.json', f'{run_dir}/params.json')
+        # run_dir = f'data/topo/{h}'
+        # os.makedirs(run_dir, exist_ok=True)
+        # shutil.copy('params.json', f'{run_dir}/params.json')
         plot_data(h)
 
 
-    plot_err([50000,40000,30000,20000, 10000,5000,3000])
-    plot_time([40000,30000, 20000, 10000,5000,3000])
+    plot_err([10000,6000,5000,4000])
+    plot_time([ 10000,6000,5000,4000])
 
 
 

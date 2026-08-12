@@ -22,7 +22,17 @@ def proccess_rect(h, component = 'vx', name=''):
     with open(params_file) as f:
         params = json.load(f)
 
-    dt = params["t_rect"]
+    # Only the refined hierarchy run uses the hierarchy time step.
+    # All non-refined configurations use the regular RECT time step.
+    timestep_param = {
+        'A': 't_rect_hierarchy',
+        'A_no_patch': 't_rect',
+        'A_no_tr': 't_rect',
+    }
+    try:
+        dt = params[timestep_param[name]]
+    except KeyError as error:
+        raise ValueError(f'Unknown RECT configuration: {name!r}') from error
     files = glob.glob(in_file_name)
     for fpath in sorted(files):
 
@@ -140,27 +150,14 @@ def interpolate(time:pd.Series, df_ref:pd.DataFrame):
 
 
 def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
-             receiver=None, reference_h=1000):
-    """Plot all topo rect variants using the fine rect solution as reference."""
+             receiver=None, reference_h=3000):
+    """Plot each topo variant against its own fine-grid reference solution."""
 
     def magic(h):
         rho = 1500
         c = 3000
-        return c**2 * rho / h**2 * np.pi  * 1e6
+        return c**2 * rho / h**2 * np.pi
          
-
-
-    reference_file = (
-        f'data/topo/{reference_h}/rect/rect_{receiver_set}_{v_component}.txt'
-    )
-    reference = pd.read_csv(reference_file, sep=r'\s+')
-    available = list(reference.columns[1:])
-    receiver = receiver or available[0]
-    if receiver not in available:
-        raise ValueError(f'{receiver} is not in {reference_file}; available: {available}')
-    reference_time = reference['#T'].to_numpy()
-    reference_values = reference[receiver].to_numpy()
-    reference_values = reference_values * magic(reference_h)
 
 
     variants = {
@@ -168,7 +165,28 @@ def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
         'rect_no_patch': ('_no_patch', 's-'),
         'rect_no_tr': ('_no_tr', '^-'),
     }
+
+    references = {}
+    for name, (suffix, _) in variants.items():
+        reference_file = (
+            f'data/topo/{reference_h}/rect/'
+            f'rect_{receiver_set}{suffix}_{v_component}.txt'
+        )
+        reference = pd.read_csv(reference_file, sep=r'\s+')
+        available = list(reference.columns[1:])
+        if receiver is None:
+            receiver = available[0]
+        if receiver not in available:
+            raise ValueError(
+                f'{receiver} is not in {reference_file}; available: {available}'
+            )
+        references[name] = (
+            reference['#T'].to_numpy(),
+            reference[receiver].to_numpy() * magic(reference_h),
+        )
+
     errors = {name: [] for name in variants}
+    relative_errors = {name: [] for name in variants}
     for h in h_arr_rect:
         for name, (suffix, _) in variants.items():
             filename = (
@@ -178,25 +196,62 @@ def plot_err(h_arr_rect: List, receiver_set='A', v_component='vx',
             data = pd.read_csv(filename, sep=r'\s+', usecols=['#T', receiver]) 
             time = data['#T'].to_numpy()
             values = data[receiver].to_numpy() * magic(h)
+            reference_time, reference_values = references[name]
             inside = (time >= reference_time[0]) & (time <= reference_time[-1])
             time = time[inside]
             values = values[inside]
             expected = np.interp(time, reference_time, reference_values)
             dt = np.mean(np.diff(time))
-            errors[name].append(np.sqrt(dt) * np.linalg.norm(values - expected))
+            error = np.sqrt(dt) * np.linalg.norm(values - expected)
+            reference_norm = np.sqrt(dt) * np.linalg.norm(expected)
+            errors[name].append(error)
+            relative_errors[name].append(
+                error / reference_norm if reference_norm > 0 else np.nan
+            )
 
     os.makedirs('png/topo', exist_ok=True)
-    fig, ax = plt.subplots()
+    fig, (ax, ax_diff) = plt.subplots(
+        2, 1,
+        figsize=(8, 8),
+        sharex=True,
+        gridspec_kw={'height_ratios': [2, 1]}
+    )
+
+    # Absolute error
     for name, (_, style) in variants.items():
-        ax.plot(h_arr_rect, errors[name], style, label=name, linewidth=2)
-    ax.ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
-    ax.set(xlabel='h, m', ylabel='L2 norm')
+        ax.plot(
+            h_arr_rect,
+            errors[name],
+            style,
+            label=name,
+            linewidth=2,
+            markersize=7
+        )
+
+    ax.set_ylabel('L2 error')
+    ax.set_yscale('log')
+    ax.grid(True, which='both', alpha=0.3)
     ax.legend()
-    ax.grid(True)
+
+    # Relative L2 error; every variant uses its own h=reference_h solution.
+    for name, (_, style) in variants.items():
+        ax_diff.plot(
+            h_arr_rect,
+            100 * np.asarray(relative_errors[name]),
+            style,
+            linewidth=2,
+            markersize=7,
+            label=name,
+        )
+
+    ax_diff.set_xlabel('h, m')
+    ax_diff.set_ylabel('Relative L2 error, %')
+    ax_diff.grid(True, alpha=0.3)
+    ax_diff.legend()
+
     fig.tight_layout()
-    fig.savefig('png/topo/err.png')
-    plt.close(fig)
-    return errors
+    fig.savefig('png/topo/err.png', dpi=200)
+    return relative_errors
 
 
 def plot_time(h_arr_rect: List):

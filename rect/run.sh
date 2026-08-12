@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 export OMP_NUM_THREADS=1
 h=$1
 RECT_DIR=~/new_rect/earth/earth_2d_ring/rect

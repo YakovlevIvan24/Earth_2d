@@ -39,6 +39,11 @@ c1 = c1_base
 
 dt = dt_base
 steps = params['n_steps_rect']
+
+dt_hierarchy = params['t_rect_hierarchy']
+steps_hierarchy = params['n_steps_rect_hierarchy']
+
+
 fr_save = 100
 compression = 1
 
@@ -210,11 +215,11 @@ def create_layer(r_vec:np.ndarray, ntheta, h):
     N = int((R_max - R_in) / h)
     # N = 10
     print(f'{N=}')
-    # n2 = int(
-    #     N * (R_min - R_in)
-    #     / (R_max - R_in + N * h)
-    # )
-    n2 = 10
+    n2 = int(0.5 *
+        N * (R_min - R_in)
+        / (R_max - R_in + N * h)
+    )
+    # n2 = 10
     inner = R_min - n2 * h
     print(f'{n2=}')
     T = np.linspace(0, 1, n2+1)
@@ -396,8 +401,8 @@ with open("earth_template.conf") as f:
     template = f.read()
 print(f'{x_ph=}')
 new_conf = template.format(
-    dt                         = f"dt = {dt}",
-    steps                      = f"steps = {steps}",
+    dt                         = f"dt = {dt_hierarchy}",
+    steps                      = f"steps = {steps_hierarchy}",
     center_size        = f"size = {size_x}, {size_y}, 1",
     outer_core_size    = f"size = {x_outer_core.shape[1]}, {x_outer_core.shape[0]}, 1",
     center_origin      = f"origin = {origin_x}, {origin_y}",
